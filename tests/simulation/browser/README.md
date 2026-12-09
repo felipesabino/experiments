@@ -13,6 +13,7 @@ These scripts drive the real page in headless Chromium with Playwright.
 | `links.cjs` | Catalog ↔ hub ↔ module links over http and from disk. Args: `http://localhost:8000/ file://$PWD/site/`. |
 | `unlock.cjs` | "What happened?" blocks stay locked after a manual change and open only at the end of the matching run (H2 only with the 1971 variant). |
 | `batch-unlock.cjs` | Sweep summaries (A, C, both History batches) open only after the matching batches, and the default batch finishes with 0 failed runs. |
+| `screenshots.cjs` | Takes the PR screenshots. Args: `file://$PWD/site/ <outDir>`. |
 | `results.cjs` | Runs the handoff experiments in the page and exports their JSON into the folder given as the second argument (`docs/…/results/`). |
 
 Each script prints JSON with its observations and an `errors` list (console and page errors).

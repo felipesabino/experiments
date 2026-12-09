@@ -111,7 +111,7 @@ canvas#strip { width: 100%; height: 300px; }
 
 /* narrow screens: stage on top, essay below */
 @media (max-width: 900px) {
-  .wrap { grid-template-columns: 1fr; }
+  .wrap { grid-template-columns: minmax(0, 1fr); }
   .stage { position: static; height: auto; order: -1; padding: 12px; }
   .gridbox { max-width: 100%; }
   article { padding: 20px 18px 10vh; }
@@ -120,3 +120,5 @@ canvas#strip { width: 100%; height: 300px; }
   .slider { grid-template-columns: 130px 1fr 46px; }
   .top .hidesmall { display: none; }
 }
+
+code { overflow-wrap: anywhere; }
