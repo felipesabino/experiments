@@ -82,7 +82,7 @@ async function doStep(n) {
   stage.snap = r;
   stage.history.push(...r.history);
   await refreshExtras();
-  if (stage.setupInv && r.t > 0) unlock(stage.setupInv);
+  if (stage.setupInv && r.status !== "running") unlock(stage.setupInv); // only after the run ends
   if (r.status !== "running") stopPlay();
   render();
 }
@@ -486,7 +486,7 @@ $("bRun").onclick = async () => {
   showError("bFailed", "");
   const { source, name } = batchModel();
   const jobs = [];
-  for (const v of cfg.sweep.values) for (const seed of cfg.seeds) jobs.push({ params: { ...cfg.fixed, [cfg.sweep.param]: v }, seed, tags: { value: v } });
+  for (const v of cfg.sweep.values) for (const seed of cfg.seeds) { const params = { ...cfg.fixed, [cfg.sweep.param]: v }; jobs.push({ params, seed, tags: { value: v, params } }); }
   const started = Date.now();
   $("bRun").disabled = true; $("bCancel").disabled = false;
   const record = { id: "exp-" + started.toString(36), created: new Date(started).toISOString(), config: cfg, model: { name, hash: hashOf(source), source }, metricDefinitions: METRICS, environment: navigator.userAgent, rows: [], failed: [] };
@@ -605,7 +605,7 @@ $("bImport").onchange = async (e) => {
 };
 function fillHistory() {
   const hist = store.get("experiments", []);
-  $("bHistory").innerHTML = `<option value="">—</option>` + hist.map((r) => `<option value="${r.id}">${r.id} · ${esc(r.model.name)} ${r.model.hash} · ${r.config.sweep.param} · ${r.rows.length} runs</option>`).join("");
+  $("bHistory").innerHTML = `<option value="">—</option>` + hist.map((r) => `<option value="${r.id}">${r.id} · ${esc(r.model.name)} ${r.model.hash} · ${r.config.sweep.param} · ${r.rows.length} runs${r.cancelled ? " · cancelled" : ""}</option>`).join("");
 }
 $("bHistory").onchange = (e) => { const r = store.get("experiments", []).find((x) => x.id === e.target.value); if (r) showRecord(r); };
 

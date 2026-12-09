@@ -38,7 +38,7 @@ Emergence (micro rules → macro pattern), equilibrium and non-convergence, regi
 ## 5. Try these first
 
 1. Run the intro setup (θ 30%). Click households near a border.
-2. In investigation A, load θ 25%, then θ 30%. Then load θ 80%, then θ 85%.
+2. In investigation A, load θ 25%, then θ 30%. Then load θ 75%, then θ 85%.
 3. In Lab → Batch, run the default sweep. Switch the metric to "steps to end".
 4. In Lab → Source, load "Example: Schelling 1971 relocation". Run the same sweep and compare.
 
@@ -53,25 +53,25 @@ All numbers below are model output from 7 result files: 20 seeds each, run in th
 - **Collapse of settling at high θ:**
   - From θ 0.60 to 0.80, all 20 runs settle at 0.97–1.00.
   - At θ 0.85 and 0.90, 0 of 20 runs settle in 1000 steps. Those cities stay mixed (median 0.570 and 0.509).
-  - Over θ, the outcome rises and then falls.
+  - So similarity at the end of the run rises with θ up to 0.80. At 0.85 and 0.90 it falls back near a random mix at the 1000-step cutoff, because no run settles.
 - **Vacancy:**
   - At θ 0.30, the vacancy changes the final similarity little (medians 0.736–0.794 from 2% to 60% empty).
   - At 2% empty, 5 of 20 runs do not settle.
-  - At θ 0.70, 2% empty never settles (0/20). 5% empty settles 17 of 20 times (median 498 steps). 40% empty settles every time (median 29 steps).
+  - At θ 0.70, 2% empty never settles (0/20). 5% empty settles 17 of 20 times (median 491 steps among the settled runs; 498 if the 3 runs stopped at 1000 are included). 40% empty settles every time (median 29 steps).
 - **Schelling 1971 relocation variant (`0ac67b6a`):**
   - It gives less similarity than the baseline at every θ ≤ 0.60: 0.703 against 0.753 at θ 0.30, and 0.828 against 0.872 at θ 0.50.
-  - From θ 0.70 up, it is stuck after 2 steps in all 20 runs, near a random mix (0.50–0.54).
+  - From θ 0.70 up, it is stuck after 2 steps in all 20 runs, near a random mix (medians 0.501–0.542 across θ 0.70–0.90; single runs 0.491–0.557).
   - On a 16×16 board with 30% empty at θ 0.34, it gives 0.717 against 0.813 for the baseline.
-- **Performance:** 160 runs (40×40) take 1.2 s in the browser. The 260-run 50×50 sweep takes 19.5 s, mostly the 40 runs that hit 1000 steps.
+- **Performance** (`runtimeMs` in the files): the 260-run 50×50 baseline sweep takes 19.5 s, and 17.3 s of that is the 40 runs that hit 1000 steps. The same sweep on the 1971 variant takes 3.9 s.
 
 **Theory, not tested here:**
 - Gauvin et al. (2009) describe frozen, segregated, mixed and diluted regimes in (tolerance, vacancy) space. The variant's "stuck" region at high θ looks like their frozen regime.
-- The baseline's non-settling region looks like their mixed regime.
+- Their tolerance T is the share of unlike neighbours a household accepts, so high θ here means low T. I did not map the baseline's non-settling region (θ ≥ 0.85) onto their diagram, because the relocation rules differ: their agents move only to satisfying vacancies.
 - I did not compare numbers with their phase diagram, and their exact rules differ.
 
 ## 7. Verification
 
-- `node --test 'tests/**/*.test.mjs'`: 27 tests pass. They cover:
+- `node --test 'tests/**/*.test.mjs'`: 28 tests pass. They cover:
   - conservation and the vacancy count;
   - determinism;
   - θ=0 (nobody moves) and zero vacancy (stuck);
@@ -108,6 +108,8 @@ All numbers below are model output from 7 result files: 20 seeds each, run in th
 - There is no shared engine. `lab/` has only an RNG, the worker runtime and the editor bundle.
 
 ## 9. Deviations from the brief and spec
+
+- Stage 7 used 5 validator agents, each for 2 related tasks, not 1 agent per task. No validator checked code it wrote.
 
 - The prototype layout became v2 (essay), as you chose. The Lab is a section below the essay, not side panels.
 - Example variants are text patches over the baseline, not separate files. The diff then shows only the changed mechanism.

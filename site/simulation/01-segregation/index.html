@@ -23,7 +23,7 @@
   <section id="s-intro" data-inv="intro">
     <h1>Can tolerant people build a segregated city by accident?</h1>
     <p>In 1971 the economist Thomas Schelling published a toy city on a board of squares. Each square held a household of one of two kinds, or stayed empty. Each household looked only at its eight nearest squares. If too few of its neighbours were like itself, it moved.</p>
-    <p>Nobody in that city wants a segregated city. Each household asks a small, local question. The interesting question is what the <i>city</i> looks like after everybody answers it.</p>
+    <p>No household's rule mentions the shape of the city. Each household asks a small, local question. The interesting question is what the <i>city</i> looks like after everybody answers it.</p>
     <p>The board on the right runs a version of that model. Blue and orange are two abstract groups. Pale squares are empty homes. Click any household to see what it sees.</p>
     <div class="card predict" data-pred="intro">
       <h4>Before you press Run (optional)</h4>
@@ -32,7 +32,7 @@
       <div class="saved"></div>
     </div>
     <div class="setup"><span class="label">Setup:</span><button data-setup='{"threshold":0.3,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>θ 30%, 10% empty, seed 1</button></div>
-    <details class="found" data-inv="intro" data-locked><summary>What happened? (opens after you run this setup)</summary>
+    <details class="found" data-inv="intro" data-locked><summary>What happened? (opens when this setup has run to the end)</summary>
       <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, θ = 0.30, seeds 1–20): every run settled, in 10–29 steps. Final mean similarity was 0.73–0.78 (median 0.75), up from about 0.50 at the start. Nobody asked for more than 30%.</div>
       <p>Check it yourself: the Lab's batch runner repeats this with any seeds. One run is one story; the batch shows the spread.</p>
     </details>
@@ -65,10 +65,10 @@
     </div>
     <div class="card"><h4>Procedure</h4><ol><li>Load each θ, then run to the end.</li><li>Note final similarity, steps and status for each.</li><li>Then do it properly: Lab → Batch, sweep θ from 0.1 to 0.9 with 10 or more seeds.</li></ol>
       <h4>Watch</h4> Mean similarity, status (settled / not settled), steps to settle.
-      <h4>Interpret</h4><ul><li>Is the change smooth? Plot it in your head, then check it in the batch runner.</li><li>Does every θ settle? Does the status, not only the similarity, change with θ?</li><li>Which θ values give a city that looks the same as the start?</li></ul>
+      <h4>Interpret</h4><ul><li>Is the change smooth? Plot it in your head, then check it in the batch runner.</li><li>For each θ, did the run settle, get stuck, or hit max steps? Record the status with the number.</li><li>Compare the end city with the start (<i>Show start</i>). What changed, and what did not?</li></ul>
       <h4>Other explanations</h4> Before you trust a pattern in the outcome, ask if it comes from the behaviour you care about, or from a detail of the implementation (grid, neighbourhood, schedule, stopping rule).
       <h4>Challenge</h4> Pick the detail you trust least in the Assumptions table and change it in the source. Does the pattern survive?</div>
-    <details class="found" data-inv="A" data-locked><summary>What happened? (opens after you run a setup here)</summary>
+    <details class="found" data-inv="A" data-locked><summary>What happened? (opens when a setup here has run to the end)</summary>
       <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, 20 seeds per θ): median final similarity was 0.57 at θ = 0.20 and 0.58 at 0.25, then 0.75 at 0.30 and 0.87 at 0.50. From 0.60 to 0.80, every run settled at 0.97–1.00, but it took longer (medians of 83–165 steps). At 0.85 and 0.90, no run settled within 1000 steps, and those cities stayed mixed (0.50–0.58).</div>
       <p><b>Something to test:</b> a household has at most 8 occupied neighbours, so its share of similar neighbours can only take values such as 0, 1/8, 1/7, 1/6, … 1. A threshold that moves in 1% steps only matters when it crosses one of these fractions (for example 2/8 = 0.25 and 2/7 ≈ 0.286). A jump can be a real tipping point, or an artifact of whole-number counts. Sweep θ = 0.25, 0.26, 0.28, 0.29 in the batch runner, or change the neighbourhood size in the source, to tell them apart.</p>
       <div class="obs"><b>Observed in this model</b> (fine sweep, 20 seeds): the median was 0.583 at θ = 0.25, then 0.691 at every θ from 0.26 to 0.285, and 0.753 at every θ from 0.286 to 0.30. The outcome changes only where θ crosses a fraction such as 2/8 or 2/7 ≈ 0.2857. Between them it does not change at all.</div>
@@ -88,11 +88,14 @@
     <div class="setup"><span class="label">Setup:</span><button data-setup='{"threshold":0.4,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>θ 40%, seed 1</button>
       <button id="multiplesBtn" data-inv="B">Run seeds 1–6 side by side</button></div>
     <div class="multiples" id="multiples"></div>
-    <div class="card"><h4>Interpret</h4><ul><li>Which features repeat in every seed, and which are one-off?</li><li>How wide is the spread of the final numbers? Would one run have told you that?</li><li>Press Reset: does the same seed give the same city? (It should. If it does not, the model is not reproducible.)</li></ul>
+    <div class="card"><h4>Procedure</h4><ol><li>Load the setup and run it to the end. Note the numbers.</li><li>Press Reset and run again. Compare the grid hash in the run log.</li><li>Press "Run seeds 1–6 side by side".</li></ol>
+      <h4>Watch</h4> Final mean similarity, steps to the end, and the shape and size of the clusters in each picture.
+      <h4>Interpret</h4><ul><li>Which features repeat in every seed, and which are one-off?</li><li>How wide is the spread of the final numbers? Would one run have told you that?</li><li>Press Reset: does the same seed give the same city? (It should. If it does not, the model is not reproducible.)</li></ul>
       <h4>Other explanations</h4> Two seeds change both the start <i>and</i> the move order. A difference between them can come from either.
       <h4>Challenge</h4> Separate the two: in the source, keep <code>rng.init</code> fixed and draw the dynamics from a second seed. Which source of randomness matters more?</div>
-    <details class="found" data-inv="B" data-locked><summary>What happened? (opens after you run this setup)</summary>
-      <p>The exact pattern is different for every seed. The final similarity stays in a narrow band (for example 0.73–0.78 at θ = 0.30 over 20 seeds). Other numbers vary much more: at θ = 0.70 the time to settle ranged from 87 to 300 steps. "Typical" is a property of the distribution, not of one picture.</p>
+    <details class="found" data-inv="B" data-locked><summary>What happened? (opens when this setup has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, θ = 0.40, seeds 1–20): every run settled. Final similarity stayed in a narrow band, 0.815–0.849 (median 0.831), while steps to settle ranged from 12 to 23. At θ = 0.70 the steps ranged from 87 to 300.</div>
+      <p>The exact pattern is different for every seed, but some numbers hardly change. "Typical" is a property of the distribution, not of one picture. Which numbers are stable depends on which number you look at.</p>
     </details>
   </section>
 
@@ -113,11 +116,13 @@
       <button data-setup='{"threshold":0.7,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}'>2%</button>
       <button data-setup='{"threshold":0.7,"vacancy":0.4,"shareA":0.5,"size":50,"seed":1}'>40%</button>
     </div>
-    <div class="card"><h4>Interpret</h4><ul><li>Steps to settle, and moves per step: what changes?</li><li>Does low vacancy stop the city settling? Is that "integration" or just gridlock?</li><li>Empty homes do not count as neighbours. How does that make a household near a gap easier or harder to satisfy?</li></ul>
+    <div class="card"><h4>Procedure</h4><ol><li>Load each vacancy and run it to the end.</li><li>Repeat with the θ 70% buttons.</li><li>For a real answer: Lab → Batch, sweep parameter "vacancy" with θ fixed in "Fixed parameters".</li></ol>
+      <h4>Watch</h4> Steps to the end, moves per step, status, and mean similarity at the end.
+      <h4>Interpret</h4><ul><li>Steps to settle, and moves per step: what changes?</li><li>Does every vacancy level settle? If a run does not settle, is its city mixed or sorted? Check the similarity before you decide.</li><li>Empty homes do not count as neighbours. How does that make a household near a gap easier or harder to satisfy?</li></ul>
       <h4>Other explanations</h4> Vacancy also changes how many neighbours each household has. An effect of "housing" can be an effect of fewer neighbours.
-      <h4>Challenge</h4> Real moves cost money and are limited. Let households see only 10 random empty homes and pick the best one. Does low vacancy still block settling?</div>
-    <details class="found" data-inv="C" data-locked><summary>What happened? (opens after you run a setup here)</summary>
-      <div class="obs"><b>Observed in this model</b> (50×50, 20 seeds): at θ = 0.30, the vacancy hardly changed the final similarity (medians 0.74–0.79 from 2% to 60% empty). But with 2% empty, 5 of 20 runs did not settle within 1000 steps. At θ = 0.70, 2% empty never settled (0 of 20). With 40% empty, every run settled in 23–46 steps.</div>
+      <h4>Challenge</h4> Real moves cost money and are limited. Let households see only 10 random empty homes and pick the best one. Does the effect of vacancy change?</div>
+    <details class="found" data-inv="C" data-locked><summary>What happened? (opens when a setup here has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (50×50, 20 seeds): at θ = 0.30, the vacancy hardly changed the final similarity (medians 0.74–0.79 from 2% to 60% empty). But with 2% empty, 5 of 20 runs did not settle within 1000 steps. At θ = 0.70, 2% empty never settled (0 of 20), yet those cities were already strongly sorted at the 1000-step cutoff (median similarity 0.988, range 0.980–0.997): a few households kept moving. With 40% empty, every run settled in 23–46 steps.</div>
       <div class="theory"><b>From the literature:</b> Schelling (1971) worked with about 25–30% empty squares to allow movement. Gauvin et al. (2009) report that vacancy moves the boundaries between regimes, and that very high vacancy dilutes segregation.</div>
     </details>
   </section>
@@ -125,7 +130,7 @@
   <section id="s-d" data-inv="D">
     <h2>Investigation D · Challenge the rules</h2>
     <h3>Which results depend on choices nobody would defend as "true"?</h3>
-    <p>Every row in the Lab's assumption table is a choice. Some come from Schelling. Some are simplifications. Some are arbitrary, such as "unsatisfied households jump to a random empty home". Change one, and see if the conclusion survives.</p>
+    <p>Every row in the Lab's assumption table is a choice. Some come from Schelling. Some are simplifications. Some are arbitrary, such as "unsatisfied households jump to a random empty home" (see the Kind column). Change one, and see if the conclusion survives.</p>
     <div class="card predict" data-pred="D">
       <h4>Predict (optional)</h4> If unsatisfied households move to the nearest home that satisfies them, instead of a random one, the city will be…
       <div class="opts"><button>more segregated</button><button>about the same</button><button>less segregated</button></div>
@@ -136,19 +141,23 @@
       <li><b>Move to a better home:</b> load <i>Example: Schelling 1971 relocation</i>.</li>
       <li><b>Your own:</b> diversity-seeking households (unsatisfied when <i>too</i> similar), a moving cost, limited knowledge of empty homes, a 5×5 neighbourhood, wrapping edges, or simultaneous updates.</li></ul>
       <h4>Compare properly</h4> Run the same batch on the baseline and on your variant: same seeds, same parameters. The model hash in each result tells you which source produced it.
+      <h4>Watch</h4> Mean similarity, mixed-edge share, status and steps, for both models at the same θ values.
+      <h4>Interpret</h4><ul><li>Is the difference between the models larger than the spread between seeds?</li><li>Does the difference depend on θ? Does a variant change the status, not only the numbers?</li></ul>
+      <h4>Other explanations</h4> A variant can change more than one thing. The 1971 rule changes where households go <i>and</i> how often they can move at all. Which of the two drives the result?
+      <p>The "Rules versus history" section below runs the 1971 rule and reports what happened.</p>
       <p class="hint">A seed does not promise the same random events in two models that draw random numbers differently. Compare distributions, not single runs.</p></div>
   </section>
 
   <section id="s-history" data-inv="H">
     <h2>Rules versus history</h2>
     <h3>Does this model agree with what Schelling reported at θ ≈ 1/3?</h3>
-    <p>Schelling's 1971 paper reports only "slight" segregation at a demand of about one third. It reports "striking" segregation at one half. Popular versions often say a third is enough for strong segregation. Both cannot describe the same rules.</p>
+    <p>Schelling's 1971 paper reports only "slight" segregation at a demand of about one third. It reports "striking" segregation at one half. Popular versions often say a third is enough for strong segregation. Those claims come from different rules, boards and densities.</p>
     <p>Differences between Schelling's 1971 board and the baseline here: he moved a household to the <b>nearest empty square that satisfied it</b>, not to a random one. He ran small boards (13×16) by hand, with 25–30% empty squares. His move order was not fixed.</p>
     <div class="setup"><span class="label">Setup:</span><button data-setup='{"threshold":0.34,"vacancy":0.3,"shareA":0.5,"size":16,"seed":1}'>θ 34%, 16×16, 30% empty</button></div>
     <div class="card"><h4>Procedure</h4><ol><li>Run the setup on the baseline. Then load <i>Example: Schelling 1971 relocation</i> in the Lab and run it again.</li><li>In Lab → Batch, compare both models over 20 seeds.</li><li>Which rule difference matters most? Is "slight" or "strong" the right word for each?</li></ol></div>
-    <details class="found" data-inv="H" data-locked><summary>What happened? (opens after you run this setup)</summary>
+    <details class="found" data-inv="H" data-locked><summary>What happened? (opens when this setup has run to the end)</summary>
       <div class="obs"><b>Observed in this model</b> (16×16, 30% empty, θ = 0.34, 20 seeds): the baseline ended at a median similarity of 0.81 (0.75–0.86). The Schelling-1971 relocation variant ended at 0.72 (0.68–0.76). That is lower, but still well above the 0.50 of a random city. On 50×50 with 10% empty, the variant was also lower at every θ up to 0.60. From θ = 0.70 up, it stopped after 2 steps in all 20 runs: no empty home satisfied any unsatisfied household ("stuck"), so the city stayed mixed.</div>
-      <p>The move rule changes the answer, but it does not explain all of the gap to Schelling's "slight". His boards were hand-run, his move order was not fixed, and "slight" is a word, not a number. "How much segregation do mild preferences cause?" has no single answer in this family of models. This is a model result, not a fact about cities.</p>
+      <p>One number from Schelling (1971) can be compared: at a demand of one half on his board, the share of like neighbours rose from about 50% to about 90%. On the 16×16 board at θ = 0.50 (20 seeds), the baseline gave a median of 0.884 and the 1971 rule 0.794. So at one half, the rule that is closer to Schelling's gives <i>less</i> sorting than he reported. Board size, density and his hand-run move order also differ, so no single rule difference explains the comparison. "How much segregation do mild preferences cause?" has no single answer in this family of models. This is a model result, not a fact about cities.</p>
     </details>
   </section>
 
@@ -161,10 +170,10 @@
       <div class="opts"><button>stay at 100%</button><button>fall slowly as θ rises</button><button>drop suddenly somewhere</button></div>
       <div class="saved"></div>
     </div>
-    <div class="card"><h4>Interpret</h4><ul><li>Where is the spread wide? Where is it narrow?</li><li>Which θ values have a mix of settled and unsettled runs? What would a mean hide there?</li><li>Export the results. Could someone else reproduce them from the file alone? (Check: seeds, parameters, model hash, source.)</li></ul>
-      <h4>Other explanations</h4> "Not settled" depends on max steps. A run that has not settled at 1000 may settle at 10 000. Is it a different regime, or just slow?
+    <div class="card"><h4>Interpret</h4><ul><li>Where is the spread wide? Where is it narrow?</li><li>If some θ values have both settled and unsettled runs, what would a mean hide there?</li><li>Export the results. Could someone else reproduce them from the file alone? (Check: seeds, parameters, model hash, source.)</li></ul>
+      <h4>Other explanations</h4> Every status depends on the stopping rule. If a run has not settled at max steps, would it settle with more steps? Is it a different regime, or just slow?
       <h4>Challenge</h4> Run the same sweep on a variant and on the baseline with the same seeds. Which differences are larger than the seed-to-seed spread?</div>
-    <p class="aside">The model shows that some local preferences <i>can</i> produce strong spatial segregation under these assumptions. It does not show that they <i>do</i> cause real residential segregation. Income, discrimination, housing policy and history also shape real cities. Clark &amp; Fossett (2008) argue, from survey data, that mild own-group preferences are strong enough to matter. That is an empirical claim, and this model cannot test it.</p>
+    <p class="aside">The model shows that some local preferences <i>can</i> produce strong spatial segregation under these assumptions. It does not show that they <i>do</i> cause real residential segregation. This model has no income, discrimination, housing policy or history, and any of those could matter in a real city. Clark &amp; Fossett (2008) argue, from survey data, that mild own-group preferences are strong enough to matter. That is an empirical claim, and this model cannot test it.</p>
     <p><a href="#lab">Go to the Lab ↓</a></p>
   </section>
 </article>
@@ -212,25 +221,25 @@
 
   <div class="pane on" id="pane-assumptions">
     <table class="t">
-      <tr><th>Item</th><th>Baseline choice</th><th>Kind</th><th>How it could matter / how to test</th></tr>
-      <tr><td>Space</td><td>Square grid, N×N homes</td><td><span class="tag simplifying">simplifying</span></td><td>Real cities have streets, blocks, distance. Try other N; edge effects shrink as N grows.</td></tr>
-      <tr><td>Edges</td><td>No wrap. Edge homes have 5 neighbours, corners 3 (as Schelling 1971). NetLogo's version wraps.</td><td><span class="tag arbitrary">arbitrary</span></td><td>Edge households have fewer neighbours, so ratios jump more. Make the grid wrap in the source.</td></tr>
-      <tr><td>Groups</td><td>Two groups, one trait, one preference</td><td><span class="tag simplifying">simplifying</span></td><td>No income, age or other traits. Add a third group.</td></tr>
-      <tr><td>Start</td><td>Exact counts of empty / A / B homes, placed in a uniform random order</td><td><span class="tag experimental">experimental</span></td><td>Schelling notes that the start "makes some difference". Start from a segregated city instead.</td></tr>
-      <tr><td>Neighbourhood</td><td>The 8 surrounding homes (Moore)</td><td><span class="tag theory">from Schelling</span></td><td>Shares come in steps of 1/8, 1/7…, which makes thresholds act in jumps. Try von Neumann (4) or 5×5 (24).</td></tr>
-      <tr><td>Empty homes</td><td>Do not count as neighbours</td><td><span class="tag theory">from Schelling</span></td><td>Count them as "different" and compare.</td></tr>
-      <tr><td>No neighbours</td><td>A household with no occupied neighbours is satisfied</td><td><span class="tag arbitrary">arbitrary</span></td><td>Rare at low vacancy; common at high vacancy. Make isolation unsatisfying.</td></tr>
-      <tr><td>Preference</td><td>Satisfied if similar / occupied ≥ θ; the same θ for everyone</td><td><span class="tag experimental">experimental</span></td><td>Heterogeneous thresholds: see the mixed-thresholds example.</td></tr>
-      <tr><td>Relocation</td><td>Jump to a uniformly random empty home; the new home is not checked</td><td><span class="tag simplifying">simplifying</span></td><td>Schelling 1971 moved to the nearest satisfying square. See the 1971 example.</td></tr>
-      <tr><td>Moving cost and knowledge</td><td>Moving is free; every empty home is known</td><td><span class="tag simplifying">simplifying</span></td><td>Add a cost or sample only k empty homes.</td></tr>
-      <tr><td>Schedule</td><td>Random sequential: each step lists the unsatisfied, shuffles them, and each one re-checks at its turn and moves at most once</td><td><span class="tag arbitrary">arbitrary</span></td><td>Schelling's order was not fixed. Try simultaneous moves or a fixed scan order.</td></tr>
-      <tr><td>Conflicts</td><td>None: moves happen one at a time</td><td><span class="tag definition">consequence</span></td><td>Simultaneous moves would need a rule for two households choosing one home.</td></tr>
-      <tr><td>Randomness</td><td>One seed makes two streams: <code>init</code> (placement) and <code>dynamics</code> (order, destinations). Rendering, speed and inspection use neither.</td><td><span class="tag definition">definition</span></td><td>Tests check that 1×40 steps equals 40×1 steps, and that inspection does not change a run.</td></tr>
-      <tr><td>Stopping</td><td>Settled: nobody unsatisfied. Stuck: unsatisfied remain but nobody moved. Not settled: max steps reached.</td><td><span class="tag definition">definition</span></td><td>Max steps is a choice; a run that has "not settled" at 1000 may settle at 5000.</td></tr>
+      <tr><th>Item</th><th>Baseline choice</th><th>Kind</th><th>Why it is here</th><th>Necessary or convenient?</th><th>How it could matter / how to test</th></tr>
+      <tr><td>Space</td><td>Square grid, N×N homes</td><td><span class="tag simplifying">simplifying</span></td><td>Keeps neighbourhoods identical and easy to inspect.</td><td>Convenient</td><td>Real cities have streets, blocks, distance. Try other N; edge effects shrink as N grows.</td></tr>
+      <tr><td>Edges</td><td>No wrap. Edge homes have 5 neighbours, corners 3. NetLogo's version wraps.</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971), who treated bounded edges as realistic.</td><td>Convenient</td><td>Edge households have fewer neighbours, so their shares jump more. Make the grid wrap in the source.</td></tr>
+      <tr><td>Groups</td><td>Two groups, one trait, one preference</td><td><span class="tag simplifying">simplifying</span></td><td>The smallest case where the question makes sense.</td><td>Necessary for this question</td><td>No income, age or other traits. Add a third group.</td></tr>
+      <tr><td>Start</td><td>Exact counts of empty / A / B homes, placed in a uniform random order</td><td><span class="tag experimental">experimental</span></td><td>A start with no structure, so any structure at the end comes from the rules.</td><td>Necessary for the question</td><td>Schelling notes that the start "makes some difference". Start from a segregated city instead.</td></tr>
+      <tr><td>Neighbourhood</td><td>The 8 surrounding homes (Moore)</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971).</td><td>Convenient</td><td>Shares come in steps of 1/8, 1/7…, so thresholds act in jumps. Try von Neumann (4) or 5×5 (24).</td></tr>
+      <tr><td>Empty homes</td><td>Do not count as neighbours</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971).</td><td>Convenient</td><td>Count them as "different" and compare.</td></tr>
+      <tr><td>No neighbours</td><td>A household with no occupied neighbours is satisfied</td><td><span class="tag arbitrary">arbitrary</span></td><td>A share with zero neighbours is undefined; some rule is needed.</td><td>A choice is necessary; this one is not</td><td>Rare at low vacancy; common at high vacancy. Make isolation unsatisfying.</td></tr>
+      <tr><td>Preference</td><td>Satisfied if similar / occupied ≥ θ; the same θ for everyone</td><td><span class="tag experimental">experimental</span></td><td>θ is the variable the question is about.</td><td>Necessary</td><td>Heterogeneous thresholds: see the mixed-thresholds example.</td></tr>
+      <tr><td>Relocation</td><td>Jump to a uniformly random empty home; the new home is not checked</td><td><span class="tag arbitrary">arbitrary</span></td><td>Simple and common in modern versions. It differs from Schelling's rule.</td><td>Convenient</td><td>Schelling 1971 moved to the nearest satisfying square. See the 1971 example.</td></tr>
+      <tr><td>Moving cost and knowledge</td><td>Moving is free; every empty home is known</td><td><span class="tag simplifying">simplifying</span></td><td>Removes markets and search from the question.</td><td>Convenient</td><td>Add a cost or sample only k empty homes.</td></tr>
+      <tr><td>Schedule</td><td>Random sequential: each step lists the unsatisfied, shuffles them, and each one re-checks at its turn and moves at most once</td><td><span class="tag arbitrary">arbitrary</span></td><td>Avoids conflicts over the same home; random order avoids a fixed scan bias.</td><td>A choice is necessary; this one is not</td><td>Schelling's order was not fixed. Try simultaneous moves or a fixed scan order.</td></tr>
+      <tr><td>Conflicts</td><td>None: moves happen one at a time</td><td><span class="tag definition">definition</span></td><td>Consequence of the sequential schedule.</td><td>—</td><td>Simultaneous moves would need a rule for two households choosing one home.</td></tr>
+      <tr><td>Randomness</td><td>One seed makes two streams: <code>init</code> (placement) and <code>dynamics</code> (order, destinations). Rendering, speed and inspection use neither.</td><td><span class="tag definition">definition</span></td><td>Reproducibility: the same seed gives the same run.</td><td>Necessary for experiments</td><td>Tests check that 1×40 steps equals 40×1 steps, and that inspection does not change a run.</td></tr>
+      <tr><td>Stopping</td><td>Settled: nobody unsatisfied. Stuck: unsatisfied remain but nobody moved. Not settled: max steps reached.</td><td><span class="tag definition">definition</span></td><td>A run must end; max steps keeps the batch finite.</td><td>A choice is necessary</td><td>Max steps is a choice; a run that has "not settled" at 1000 may settle at 5000.</td></tr>
     </table>
     <div class="card"><h4>Limits of this module</h4><ul>
       <li><b>Verification is not validation.</b> The tests check that the code does what the rules say. They do not check that the rules describe a real city.</li>
-      <li>The model shows a mechanism that <i>can</i> produce segregation. Many other mechanisms (income, discrimination, institutions, history) produce similar maps. Similar output does not identify the cause.</li>
+      <li>The model shows a mechanism that <i>can</i> produce segregation. Mechanisms that this model does not include (for example income, discrimination, institutions or history) may also produce similar maps. Similar output alone does not identify the cause.</li>
       <li>Results depend on grid size, edges, schedule and stopping rule. Report them with every result.</li>
       <li>The sandbox stops runaway code and hides the network, but it is not a security boundary. Run only code you trust.</li></ul></div>
   </div>
@@ -243,7 +252,7 @@
       <h4>Metrics</h4><ul>
         <li><b>Mean similarity</b> = mean of <i>s<sub>i</sub></i> / (<i>s<sub>i</sub></i> + <i>d<sub>i</sub></i>) over households with at least one neighbour. For a random city with group shares <i>a</i> and 1 − <i>a</i>, this is about <i>a</i>² + (1 − <i>a</i>)² (0.5 for equal groups).</li>
         <li><b>Unsatisfied share</b> = unsatisfied households / all households.</li>
-        <li><b>Mixed-edge share</b> = A–B neighbour pairs / all occupied neighbour pairs (each pair counted once). A boundary measure from the physics literature: 0.5 for a random equal city, near 0 for two solid blocks.</li>
+        <li><b>Mixed-edge share</b> = A–B neighbour pairs / all occupied neighbour pairs (each pair counted once). A boundary measure defined for this module: 0.5 for a random equal city, near 0 for two solid blocks.</li>
         <li><b>Moves</b> per step and in total; <b>steps</b> to the end; <b>status</b>.</li></ul>
       <h4>Parameters</h4><div id="paramDocs"></div>
     </div>

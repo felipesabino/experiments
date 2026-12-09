@@ -13,7 +13,11 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
   r.inspector = (await p.textContent("#why")).slice(0, 160);
   await p.screenshot({ path: shots + "/desktop.png" });
   await p.click('#s-a button[data-setup*="0.85"]'); await p.waitForTimeout(300); r.afterSetup = await p.textContent("#runlog");
-  await p.click("#step10"); await p.waitForTimeout(500); r.lockedOpen = await p.evaluate(() => !document.querySelector('details.found[data-inv="A"]').hasAttribute("data-locked"));
+  await p.click("#step10"); await p.waitForTimeout(500);
+  r.lockedWhileRunning = await p.evaluate(() => document.querySelector('details.found[data-inv="A"]').hasAttribute("data-locked"));
+  await p.click('#s-a button[data-setup*="0.25"]'); await p.waitForTimeout(300);
+  for (let i = 0; i < 5; i++) { await p.click("#step10"); await p.waitForTimeout(200); }
+  r.unlockedAtEnd = await p.evaluate(() => !document.querySelector('details.found[data-inv="A"]').hasAttribute("data-locked"));
   r.log = await p.textContent("#runlog");
   await b.close(); console.log(JSON.stringify({ ...r, errors }, null, 1));
 })();
