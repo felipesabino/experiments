@@ -102,3 +102,9 @@ These are teaching tools. They change Schelling's rules. Do not cite them for wh
 - "Schelling used coins on a checkerboard." This is partly confirmed. He suggests pennies and nickels on a sheet with 16 columns of one-inch squares (p. 156). We did not confirm anecdotes about his own process.
 - Exact content and figures of *Micromotives and Macrobehavior* chapter 4: UNVERIFIED.
 - High thresholds (e.g. above 70–80%) never converge in NetLogo: we did not confirm this from a source. It follows from the code (random moves are not checked for satisfaction, and there is no stop limit), but test it in our own build.
+
+## 5. Follow-up check (2026-12-09)
+
+- RAND page confirmed: Schelling, T. C. (1969). *Models of Segregation*. RAND Corporation, RM-6014-RC, 89 pp. Its abstract describes a simulation that "distributes individuals within an area". It does not state the dimension.
+- JSTOR 1823701 (AER 59(2)): still UNVERIFIED, because the JSTOR page returned a bot challenge. The page now cites the RAND memo and mentions the AER version as unchecked.
+- Parable of the Polygons: the page has no byline and no date. Its press links are dated December 2014. A Creative Commons link slug names "Vi Hart and Nicky Case". The page states this as "about 2014; no byline on the page".

@@ -5,6 +5,7 @@ const fs = require("fs");
 const EXPERIMENTS = [
   { file: "threshold-sweep-baseline", model: "baseline", param: "threshold", values: "0.1,0.2,0.25,0.3,0.35,0.4,0.5,0.6,0.7,0.75,0.8,0.85,0.9", fixed: { size: 50, vacancy: 0.1, shareA: 0.5, maxSteps: 1000 } },
   { file: "threshold-sweep-schelling1971", model: "example-schelling-1971", param: "threshold", values: "0.1,0.2,0.25,0.3,0.35,0.4,0.5,0.6,0.7,0.75,0.8,0.85,0.9", fixed: { size: 50, vacancy: 0.1, shareA: 0.5, maxSteps: 1000 } },
+  { file: "threshold-fine-baseline", model: "baseline", param: "threshold", values: "0.25,0.26,0.27,0.28,0.285,0.286,0.29,0.3", fixed: { size: 50, vacancy: 0.1, shareA: 0.5, maxSteps: 1000 } },
   { file: "vacancy-sweep-theta030", model: "baseline", param: "vacancy", values: "0.02,0.05,0.1,0.2,0.4,0.6", fixed: { size: 50, threshold: 0.3, shareA: 0.5, maxSteps: 1000 } },
   { file: "vacancy-sweep-theta070", model: "baseline", param: "vacancy", values: "0.02,0.05,0.1,0.2,0.4,0.6", fixed: { size: 50, threshold: 0.7, shareA: 0.5, maxSteps: 1000 } },
   { file: "small-board-baseline", model: "baseline", param: "threshold", values: "0.34,0.5", fixed: { size: 16, vacancy: 0.3, shareA: 0.5, maxSteps: 1000 } },

@@ -1,6 +1,6 @@
 {
-  "id": "exp-mxgco9ho",
-  "created": "2026-12-09T16:36:13.452Z",
+  "id": "exp-mxgcvzo7",
+  "created": "2026-12-09T16:42:13.975Z",
   "config": {
     "module": "01-segregation",
     "model": {
@@ -40,7 +40,6 @@
       "size": 16,
       "vacancy": 0.3,
       "shareA": 0.5,
-      "threshold": 0.3,
       "maxSteps": 1000
     },
     "runTimeoutS": 60,
@@ -123,7 +122,7 @@
       "totalMoves": 55,
       "steps": 4,
       "gridHash": "1870eba8853545",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.34,
@@ -139,7 +138,7 @@
       "totalMoves": 61,
       "steps": 4,
       "gridHash": "181c5c2c368948",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.34,
@@ -155,7 +154,7 @@
       "totalMoves": 74,
       "steps": 5,
       "gridHash": "1e1acb9e9db46e",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.34,
@@ -187,7 +186,7 @@
       "totalMoves": 64,
       "steps": 8,
       "gridHash": "13a579c4631e0a",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.34,
@@ -203,7 +202,7 @@
       "totalMoves": 52,
       "steps": 3,
       "gridHash": "1e676b7e6ccb7d",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.34,
@@ -251,7 +250,7 @@
       "totalMoves": 58,
       "steps": 5,
       "gridHash": "18d755dfe492f8",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.34,
@@ -267,7 +266,7 @@
       "totalMoves": 61,
       "steps": 5,
       "gridHash": "1819325b8153fd",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.34,
@@ -315,7 +314,7 @@
       "totalMoves": 58,
       "steps": 3,
       "gridHash": "0f18e2dcd070ea",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.34,
@@ -331,7 +330,7 @@
       "totalMoves": 46,
       "steps": 3,
       "gridHash": "09d176a1e819af",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.34,
@@ -427,7 +426,7 @@
       "totalMoves": 79,
       "steps": 4,
       "gridHash": "1725f2fc069a19",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.5,
@@ -539,7 +538,7 @@
       "totalMoves": 84,
       "steps": 4,
       "gridHash": "1a317af895f03b",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.5,
@@ -587,7 +586,7 @@
       "totalMoves": 79,
       "steps": 3,
       "gridHash": "1eefd0e56e5a9c",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.5,
@@ -603,7 +602,7 @@
       "totalMoves": 71,
       "steps": 4,
       "gridHash": "181bf6c380a15f",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.5,
@@ -651,7 +650,7 @@
       "totalMoves": 73,
       "steps": 3,
       "gridHash": "0022ff9b0cc95d",
-      "ms": 0
+      "ms": 1
     },
     {
       "value": 0.5,
@@ -667,7 +666,7 @@
       "totalMoves": 68,
       "steps": 5,
       "gridHash": "00f8a1d9502fff",
-      "ms": 1
+      "ms": 0
     },
     {
       "value": 0.5,
@@ -699,7 +698,7 @@
       "totalMoves": 61,
       "steps": 4,
       "gridHash": "193c7e63c70133",
-      "ms": 1
+      "ms": 0
     }
   ],
   "failed": [],

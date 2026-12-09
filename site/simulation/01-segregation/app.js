@@ -471,7 +471,7 @@ function batchConfig() {
     model: { name: m.name, hash: hashOf(m.source) },
     sweep: { param: $("bParam").value, values },
     seeds: Array.from({ length: nSeeds }, (_, k) => seed0 + k),
-    fixed: { ...FALLBACK, ...fixed },
+    fixed: (({ [$("bParam").value]: _swept, ...rest }) => rest)({ ...FALLBACK, ...fixed }),
     runTimeoutS: Math.max(1, +$("bTimeout").value || 10),
     termination: "settled (no unsatisfied), stuck (no move possible), or maxSteps",
   };

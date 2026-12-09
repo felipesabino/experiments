@@ -8,7 +8,7 @@ Let the reader investigate one question: can people who accept many different ne
 
 ## 2. Chosen prototype
 
-Prototype v2, "explorable essay" (`prototypes/simulation/v2.html`). Felipe approved it with no changes on 2026-12-09.
+Prototype v2, "explorable essay" (`prototypes/simulation/v2.html`, local only: `prototypes/` is gitignored). Felipe approved it with no changes on 2026-12-09.
 - Short essay sections on the left. The simulation "stage" stays fixed on the right.
 - Two changes from the prototype:
   - A section does not reset the run when it scrolls into view. Each section has a "Load this setup" button.

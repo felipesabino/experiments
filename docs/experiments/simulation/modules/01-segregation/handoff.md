@@ -44,12 +44,12 @@ Emergence (micro rules → macro pattern), equilibrium and non-convergence, regi
 
 ## 6. Observed results (from `results/*.json`; summary in `results/summary.md`)
 
-All numbers below are model output: 20 seeds each, run in the page's batch runner, baseline hash `1ec6f2e4` unless marked.
+All numbers below are model output from 7 result files: 20 seeds each, run in the page's batch runner, baseline hash `1ec6f2e4` unless marked.
 
 - **Similarity rises with θ, with jumps:**
   - Median final similarity is 0.572 at θ 0.20 and 0.583 at θ 0.25.
   - It jumps to 0.753 at θ 0.30, then 0.872 at θ 0.50 and 0.973 at θ 0.60.
-  - The jump between 0.25 and 0.30 matches the step from 2/8 to 2/7 in the neighbour shares. It is likely a discretisation effect, not a smooth "tipping". I did not test this claim. Investigation A asks the reader to test it.
+  - **Discretisation, observed** (`threshold-fine-baseline.json`): the median is 0.583 at θ 0.25, 0.691 at every θ from 0.26 to 0.285, and 0.753 from 0.286 to 0.30. Each run gives the identical result inside each band. The outcome changes only where θ crosses a neighbour fraction (2/8, 2/7 ≈ 0.2857). Part of the "jump" is therefore an artifact of whole-number neighbour counts. Investigation A reveals this only after the reader runs it.
 - **Collapse of settling at high θ:**
   - From θ 0.60 to 0.80, all 20 runs settle at 0.97–1.00.
   - At θ 0.85 and 0.90, 0 of 20 runs settle in 1000 steps. Those cities stay mixed (median 0.570 and 0.509).

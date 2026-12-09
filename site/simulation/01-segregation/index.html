@@ -22,7 +22,7 @@
 
   <section id="s-intro" data-inv="intro">
     <h1>Can tolerant people build a segregated city by accident?</h1>
-    <p>In 1969 and 1971 the economist Thomas Schelling described a toy city on a board of squares. Each square held a household of one of two kinds, or stayed empty. Each household looked only at its eight nearest squares. If too few of its neighbours were like itself, it moved.</p>
+    <p>In 1971 the economist Thomas Schelling published a toy city on a board of squares. Each square held a household of one of two kinds, or stayed empty. Each household looked only at its eight nearest squares. If too few of its neighbours were like itself, it moved.</p>
     <p>Nobody in that city wants a segregated city. Each household asks a small, local question. The interesting question is what the <i>city</i> looks like after everybody answers it.</p>
     <p>The board on the right runs a version of that model. Blue and orange are two abstract groups. Pale squares are empty homes. Click any household to see what it sees.</p>
     <div class="card predict" data-pred="intro">
@@ -65,10 +65,13 @@
     </div>
     <div class="card"><h4>Procedure</h4><ol><li>Load each θ, then run to the end.</li><li>Note final similarity, steps and status for each.</li><li>Then do it properly: Lab → Batch, sweep θ from 0.1 to 0.9 with 10 or more seeds.</li></ol>
       <h4>Watch</h4> Mean similarity, status (settled / not settled), steps to settle.
-      <h4>Interpret</h4><ul><li>Where are the big changes? Are they at round numbers?</li><li>A household has at most 8 neighbours, so its share of similar neighbours can only be 0, 1/8, 1/7, … 1. What does that do to a threshold that moves in 1% steps?</li><li>Under what θ does the run never settle? What does the city look like then?</li></ul>
-      <h4>Other explanations</h4> A jump can be a real tipping point, or an artifact of whole-number neighbour counts. How would you tell them apart? (Hint: change the neighbourhood size in the source.)</div>
+      <h4>Interpret</h4><ul><li>Is the change smooth? Plot it in your head, then check it in the batch runner.</li><li>Does every θ settle? Does the status, not only the similarity, change with θ?</li><li>Which θ values give a city that looks the same as the start?</li></ul>
+      <h4>Other explanations</h4> Before you trust a pattern in the outcome, ask if it comes from the behaviour you care about, or from a detail of the implementation (grid, neighbourhood, schedule, stopping rule).
+      <h4>Challenge</h4> Pick the detail you trust least in the Assumptions table and change it in the source. Does the pattern survive?</div>
     <details class="found" data-inv="A" data-locked><summary>What happened? (opens after you run a setup here)</summary>
       <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, 20 seeds per θ): median final similarity was 0.57 at θ = 0.20 and 0.58 at 0.25, then 0.75 at 0.30 and 0.87 at 0.50. From 0.60 to 0.80, every run settled at 0.97–1.00, but it took longer (medians of 83–165 steps). At 0.85 and 0.90, no run settled within 1000 steps, and those cities stayed mixed (0.50–0.58).</div>
+      <p><b>Something to test:</b> a household has at most 8 occupied neighbours, so its share of similar neighbours can only take values such as 0, 1/8, 1/7, 1/6, … 1. A threshold that moves in 1% steps only matters when it crosses one of these fractions (for example 2/8 = 0.25 and 2/7 ≈ 0.286). A jump can be a real tipping point, or an artifact of whole-number counts. Sweep θ = 0.25, 0.26, 0.28, 0.29 in the batch runner, or change the neighbourhood size in the source, to tell them apart.</p>
+      <div class="obs"><b>Observed in this model</b> (fine sweep, 20 seeds): the median was 0.583 at θ = 0.25, then 0.691 at every θ from 0.26 to 0.285, and 0.753 at every θ from 0.286 to 0.30. The outcome changes only where θ crosses a fraction such as 2/8 or 2/7 ≈ 0.2857. Between them it does not change at all.</div>
       <div class="theory"><b>From the literature:</b> Schelling (1971) found "slight" segregation at a demand of about one third and "striking" segregation at one half, on a small board with different rules (see "Rules versus history" below). Physics studies map the model's regimes (frozen, segregated, mixed) as phases that depend on tolerance and vacancy (Gauvin, Vannimenus &amp; Nadal 2009).</div>
     </details>
   </section>
@@ -85,7 +88,9 @@
     <div class="setup"><span class="label">Setup:</span><button data-setup='{"threshold":0.4,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>θ 40%, seed 1</button>
       <button id="multiplesBtn" data-inv="B">Run seeds 1–6 side by side</button></div>
     <div class="multiples" id="multiples"></div>
-    <div class="card"><h4>Interpret</h4><ul><li>Which features repeat in every seed, and which are one-off?</li><li>How wide is the spread of the final numbers? Would one run have told you that?</li><li>Press Reset: does the same seed give the same city? (It should. If it does not, the model is not reproducible.)</li></ul></div>
+    <div class="card"><h4>Interpret</h4><ul><li>Which features repeat in every seed, and which are one-off?</li><li>How wide is the spread of the final numbers? Would one run have told you that?</li><li>Press Reset: does the same seed give the same city? (It should. If it does not, the model is not reproducible.)</li></ul>
+      <h4>Other explanations</h4> Two seeds change both the start <i>and</i> the move order. A difference between them can come from either.
+      <h4>Challenge</h4> Separate the two: in the source, keep <code>rng.init</code> fixed and draw the dynamics from a second seed. Which source of randomness matters more?</div>
     <details class="found" data-inv="B" data-locked><summary>What happened? (opens after you run this setup)</summary>
       <p>The exact pattern is different for every seed. The final similarity stays in a narrow band (for example 0.73–0.78 at θ = 0.30 over 20 seeds). Other numbers vary much more: at θ = 0.70 the time to settle ranged from 87 to 300 steps. "Typical" is a property of the distribution, not of one picture.</p>
     </details>
@@ -95,6 +100,11 @@
     <h2>Investigation C · Housing availability</h2>
     <h3>Does the number of empty homes change the speed or the end?</h3>
     <p>An unsatisfied household needs an empty home to move to. With few empty homes, moves are rare and disruptive. With many, the city has room, but it also has more gaps between neighbours.</p>
+    <div class="card predict" data-pred="C">
+      <h4>Predict (optional)</h4> With fewer empty homes, the final city will be…
+      <div class="opts"><button>more segregated</button><button>about the same</button><button>less segregated</button></div>
+      <div class="saved"></div>
+    </div>
     <div class="setup"><span class="label">Load vacancy (θ 30%):</span>
       <button data-setup='{"threshold":0.3,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}'>2%</button>
       <button data-setup='{"threshold":0.3,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>10%</button>
@@ -103,7 +113,9 @@
       <button data-setup='{"threshold":0.7,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}'>2%</button>
       <button data-setup='{"threshold":0.7,"vacancy":0.4,"shareA":0.5,"size":50,"seed":1}'>40%</button>
     </div>
-    <div class="card"><h4>Interpret</h4><ul><li>Steps to settle, and moves per step: what changes?</li><li>Does low vacancy stop the city settling? Is that "integration" or just gridlock?</li><li>Empty homes do not count as neighbours. How does that make a household near a gap easier or harder to satisfy?</li></ul></div>
+    <div class="card"><h4>Interpret</h4><ul><li>Steps to settle, and moves per step: what changes?</li><li>Does low vacancy stop the city settling? Is that "integration" or just gridlock?</li><li>Empty homes do not count as neighbours. How does that make a household near a gap easier or harder to satisfy?</li></ul>
+      <h4>Other explanations</h4> Vacancy also changes how many neighbours each household has. An effect of "housing" can be an effect of fewer neighbours.
+      <h4>Challenge</h4> Real moves cost money and are limited. Let households see only 10 random empty homes and pick the best one. Does low vacancy still block settling?</div>
     <details class="found" data-inv="C" data-locked><summary>What happened? (opens after you run a setup here)</summary>
       <div class="obs"><b>Observed in this model</b> (50×50, 20 seeds): at θ = 0.30, the vacancy hardly changed the final similarity (medians 0.74–0.79 from 2% to 60% empty). But with 2% empty, 5 of 20 runs did not settle within 1000 steps. At θ = 0.70, 2% empty never settled (0 of 20). With 40% empty, every run settled in 23–46 steps.</div>
       <div class="theory"><b>From the literature:</b> Schelling (1971) worked with about 25–30% empty squares to allow movement. Gauvin et al. (2009) report that vacancy moves the boundaries between regimes, and that very high vacancy dilutes segregation.</div>
@@ -114,6 +126,11 @@
     <h2>Investigation D · Challenge the rules</h2>
     <h3>Which results depend on choices nobody would defend as "true"?</h3>
     <p>Every row in the Lab's assumption table is a choice. Some come from Schelling. Some are simplifications. Some are arbitrary, such as "unsatisfied households jump to a random empty home". Change one, and see if the conclusion survives.</p>
+    <div class="card predict" data-pred="D">
+      <h4>Predict (optional)</h4> If unsatisfied households move to the nearest home that satisfies them, instead of a random one, the city will be…
+      <div class="opts"><button>more segregated</button><button>about the same</button><button>less segregated</button></div>
+      <div class="saved"></div>
+    </div>
     <div class="card"><h4>Try</h4><ul>
       <li><b>Mixed thresholds:</b> households differ. Load <i>Example: mixed thresholds</i> in Lab → Source.</li>
       <li><b>Move to a better home:</b> load <i>Example: Schelling 1971 relocation</i>.</li>
@@ -124,7 +141,7 @@
 
   <section id="s-history" data-inv="H">
     <h2>Rules versus history</h2>
-    <h3>Why does this model segregate more at θ ≈ 1/3 than Schelling reported?</h3>
+    <h3>Does this model agree with what Schelling reported at θ ≈ 1/3?</h3>
     <p>Schelling's 1971 paper reports only "slight" segregation at a demand of about one third. It reports "striking" segregation at one half. Popular versions often say a third is enough for strong segregation. Both cannot describe the same rules.</p>
     <p>Differences between Schelling's 1971 board and the baseline here: he moved a household to the <b>nearest empty square that satisfied it</b>, not to a random one. He ran small boards (13×16) by hand, with 25–30% empty squares. His move order was not fixed.</p>
     <div class="setup"><span class="label">Setup:</span><button data-setup='{"threshold":0.34,"vacancy":0.3,"shareA":0.5,"size":16,"seed":1}'>θ 34%, 16×16, 30% empty</button></div>
@@ -139,7 +156,14 @@
     <h2>Investigation E · Your first computational experiment</h2>
     <h3>From a story to a distribution</h3>
     <p>Open Lab → Batch. The default experiment sweeps θ from 0.1 to 0.9 with 20 seeds each: 180 runs, no animation, in a background worker. Each dot is one run. Hollow dots did not settle.</p>
-    <div class="card"><h4>Interpret</h4><ul><li>Where is the spread wide? Where is it narrow?</li><li>Which θ values have a mix of settled and unsettled runs? What would a mean hide there?</li><li>Export the results. Could someone else reproduce them from the file alone? (Check: seeds, parameters, model hash, source.)</li></ul></div>
+    <div class="card predict" data-pred="E">
+      <h4>Predict (optional)</h4> Across θ from 0.1 to 0.9, the share of runs that settle will…
+      <div class="opts"><button>stay at 100%</button><button>fall slowly as θ rises</button><button>drop suddenly somewhere</button></div>
+      <div class="saved"></div>
+    </div>
+    <div class="card"><h4>Interpret</h4><ul><li>Where is the spread wide? Where is it narrow?</li><li>Which θ values have a mix of settled and unsettled runs? What would a mean hide there?</li><li>Export the results. Could someone else reproduce them from the file alone? (Check: seeds, parameters, model hash, source.)</li></ul>
+      <h4>Other explanations</h4> "Not settled" depends on max steps. A run that has not settled at 1000 may settle at 10 000. Is it a different regime, or just slow?
+      <h4>Challenge</h4> Run the same sweep on a variant and on the baseline with the same seeds. Which differences are larger than the seed-to-seed spread?</div>
     <p class="aside">The model shows that some local preferences <i>can</i> produce strong spatial segregation under these assumptions. It does not show that they <i>do</i> cause real residential segregation. Income, discrimination, housing policy and history also shape real cities. Clark &amp; Fossett (2008) argue, from survey data, that mild own-group preferences are strong enough to matter. That is an empirical claim, and this model cannot test it.</p>
     <p><a href="#lab">Go to the Lab ↓</a></p>
   </section>
@@ -285,7 +309,7 @@
   <div class="pane" id="pane-refs">
     <div class="card" style="max-width:860px">
       <h4>Primary sources</h4><ul>
-        <li>Schelling, T. C. (1969). Models of segregation. <i>American Economic Review</i>, 59(2), 488–493. <a href="https://www.jstor.org/stable/1823701">JSTOR</a></li>
+        <li>Schelling, T. C. (1969). <i>Models of Segregation</i>. RAND Corporation, RM-6014-RC. <a href="https://www.rand.org/pubs/research_memoranda/RM6014.html">rand.org</a>. A short journal version appeared in <i>American Economic Review</i> 59(2) (1969); we did not check that record ourselves.</li>
         <li>Schelling, T. C. (1971). Dynamic models of segregation. <i>Journal of Mathematical Sociology</i>, 1(2), 143–186. <a href="https://doi.org/10.1080/0022250X.1971.9989794">doi:10.1080/0022250X.1971.9989794</a></li>
         <li>Schelling, T. C. (1978). <i>Micromotives and Macrobehavior</i>. W. W. Norton.</li>
         <li>Sakoda, J. M. (1971). The checkerboard model of social interaction. <i>Journal of Mathematical Sociology</i>, 1(1), 119–132. <a href="https://doi.org/10.1080/0022250X.1971.9989791">doi:10.1080/0022250X.1971.9989791</a></li></ul>
@@ -300,7 +324,7 @@
         <li>Hegselmann, R. (2017). Thomas C. Schelling and James M. Sakoda: The intellectual, technical, and social history of a model. <i>JASSS</i>, 20(3), 15. <a href="https://www.jasss.org/20/3/15.html">jasss.org</a></li></ul>
       <h4>Implementations and educational material (not primary sources)</h4><ul>
         <li>Wilensky, U. (1997). NetLogo Segregation model. CCL, Northwestern University. <a href="http://ccl.northwestern.edu/netlogo/models/Segregation">ccl.northwestern.edu</a> — wraps edges, random-walk relocation.</li>
-        <li>Hart, V., &amp; Case, N. (2014). Parable of the Polygons. <a href="https://ncase.me/polygons/">ncase.me/polygons</a></li></ul>
+        <li>Parable of the Polygons, an interactive essay by Nicky Case and Vi Hart (about 2014; the page states no byline or date). <a href="https://ncase.me/polygons/">ncase.me/polygons</a></li></ul>
     </div>
   </div>
  </div>

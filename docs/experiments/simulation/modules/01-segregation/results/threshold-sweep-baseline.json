@@ -1,6 +1,6 @@
 {
-  "id": "exp-mxgcnmhx",
-  "created": "2026-12-09T16:35:43.653Z",
+  "id": "exp-mxgcvc6u",
+  "created": "2026-12-09T16:41:43.542Z",
   "config": {
     "module": "01-segregation",
     "model": {
@@ -51,7 +51,6 @@
       "size": 50,
       "vacancy": 0.1,
       "shareA": 0.5,
-      "threshold": 0.3,
       "maxSteps": 1000
     },
     "runTimeoutS": 60,
@@ -86,7 +85,7 @@
       "totalMoves": 34,
       "steps": 3,
       "gridHash": "104191462ca6bb",
-      "ms": 6
+      "ms": 5
     },
     {
       "value": 0.1,
@@ -422,7 +421,7 @@
       "totalMoves": 194,
       "steps": 8,
       "gridHash": "02858ab32fd859",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.2,
@@ -454,7 +453,7 @@
       "totalMoves": 207,
       "steps": 7,
       "gridHash": "12ba86d99c5dc2",
-      "ms": 2
+      "ms": 1
     },
     {
       "value": 0.2,
@@ -502,7 +501,7 @@
       "totalMoves": 217,
       "steps": 9,
       "gridHash": "176089f2983942",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.2,
@@ -534,7 +533,7 @@
       "totalMoves": 205,
       "steps": 8,
       "gridHash": "1801f16e23fa7d",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.2,
@@ -566,7 +565,7 @@
       "totalMoves": 184,
       "steps": 5,
       "gridHash": "1ee9f66fdb3994",
-      "ms": 1
+      "ms": 2
     },
     {
       "value": 0.2,
@@ -582,7 +581,7 @@
       "totalMoves": 160,
       "steps": 5,
       "gridHash": "1e1ccfb3c24a76",
-      "ms": 2
+      "ms": 1
     },
     {
       "value": 0.2,
@@ -598,7 +597,7 @@
       "totalMoves": 183,
       "steps": 6,
       "gridHash": "0f718a5aa425d8",
-      "ms": 2
+      "ms": 1
     },
     {
       "value": 0.2,
@@ -614,7 +613,7 @@
       "totalMoves": 169,
       "steps": 6,
       "gridHash": "122ddd93c6ec80",
-      "ms": 1
+      "ms": 2
     },
     {
       "value": 0.2,
@@ -630,7 +629,7 @@
       "totalMoves": 177,
       "steps": 6,
       "gridHash": "08bcc8fe66144e",
-      "ms": 2
+      "ms": 1
     },
     {
       "value": 0.2,
@@ -950,7 +949,7 @@
       "totalMoves": 202,
       "steps": 6,
       "gridHash": "0eb5fa4c8471a8",
-      "ms": 1
+      "ms": 2
     },
     {
       "value": 0.25,
@@ -1062,7 +1061,7 @@
       "totalMoves": 792,
       "steps": 18,
       "gridHash": "14f185e7ecbc07",
-      "ms": 4
+      "ms": 3
     },
     {
       "value": 0.3,
@@ -1078,7 +1077,7 @@
       "totalMoves": 966,
       "steps": 14,
       "gridHash": "0d087f50731aa5",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.3,
@@ -1110,7 +1109,7 @@
       "totalMoves": 793,
       "steps": 10,
       "gridHash": "12fcaf04920aff",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.3,
@@ -1222,7 +1221,7 @@
       "totalMoves": 816,
       "steps": 11,
       "gridHash": "0d4168c76e9771",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.3,
@@ -1238,7 +1237,7 @@
       "totalMoves": 985,
       "steps": 13,
       "gridHash": "12118cd8c87d8c",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.3,
@@ -1350,7 +1349,7 @@
       "totalMoves": 1031,
       "steps": 29,
       "gridHash": "1226f377f6fe13",
-      "ms": 5
+      "ms": 4
     },
     {
       "value": 0.35,
@@ -1446,7 +1445,7 @@
       "totalMoves": 985,
       "steps": 13,
       "gridHash": "0e4d0999faf40e",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.35,
@@ -1462,7 +1461,7 @@
       "totalMoves": 1006,
       "steps": 14,
       "gridHash": "127d4fa4d50482",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.35,
@@ -1478,7 +1477,7 @@
       "totalMoves": 982,
       "steps": 10,
       "gridHash": "11102878d927c9",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.35,
@@ -1494,7 +1493,7 @@
       "totalMoves": 1032,
       "steps": 12,
       "gridHash": "0c55997cd664ed",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.35,
@@ -1574,7 +1573,7 @@
       "totalMoves": 1079,
       "steps": 13,
       "gridHash": "18c2c66a78242d",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.35,
@@ -1606,7 +1605,7 @@
       "totalMoves": 944,
       "steps": 14,
       "gridHash": "00c1a870ce208b",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.35,
@@ -1638,7 +1637,7 @@
       "totalMoves": 969,
       "steps": 11,
       "gridHash": "127e8b5cee5f61",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.35,
@@ -1654,7 +1653,7 @@
       "totalMoves": 967,
       "steps": 15,
       "gridHash": "17cb512262c2e5",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.35,
@@ -1686,7 +1685,7 @@
       "totalMoves": 1394,
       "steps": 14,
       "gridHash": "05033a0641f206",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.4,
@@ -1718,7 +1717,7 @@
       "totalMoves": 1430,
       "steps": 13,
       "gridHash": "1da551db373844",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.4,
@@ -1782,7 +1781,7 @@
       "totalMoves": 1400,
       "steps": 23,
       "gridHash": "1016f27012df5f",
-      "ms": 4
+      "ms": 3
     },
     {
       "value": 0.4,
@@ -1894,7 +1893,7 @@
       "totalMoves": 1422,
       "steps": 13,
       "gridHash": "1ab96ae8b6c32a",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.4,
@@ -1910,7 +1909,7 @@
       "totalMoves": 1299,
       "steps": 15,
       "gridHash": "1390bfa9e23ece",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.4,
@@ -1926,7 +1925,7 @@
       "totalMoves": 1397,
       "steps": 18,
       "gridHash": "08e696dbc7b110",
-      "ms": 4
+      "ms": 3
     },
     {
       "value": 0.4,
@@ -1942,7 +1941,7 @@
       "totalMoves": 1447,
       "steps": 13,
       "gridHash": "1a7aae4e118f99",
-      "ms": 2
+      "ms": 3
     },
     {
       "value": 0.4,
@@ -1974,7 +1973,7 @@
       "totalMoves": 1400,
       "steps": 12,
       "gridHash": "1e8062ccb5cd2e",
-      "ms": 3
+      "ms": 2
     },
     {
       "value": 0.4,
@@ -2022,7 +2021,7 @@
       "totalMoves": 1933,
       "steps": 19,
       "gridHash": "10670faf8b5b1f",
-      "ms": 3
+      "ms": 4
     },
     {
       "value": 0.5,
@@ -2054,7 +2053,7 @@
       "totalMoves": 2000,
       "steps": 20,
       "gridHash": "04308c5cc6696f",
-      "ms": 4
+      "ms": 3
     },
     {
       "value": 0.5,
@@ -2118,7 +2117,7 @@
       "totalMoves": 2034,
       "steps": 30,
       "gridHash": "143504e7f4227c",
-      "ms": 5
+      "ms": 4
     },
     {
       "value": 0.5,
@@ -2150,7 +2149,7 @@
       "totalMoves": 2054,
       "steps": 17,
       "gridHash": "1477e04d835721",
-      "ms": 3
+      "ms": 4
     },
     {
       "value": 0.5,
@@ -2214,7 +2213,7 @@
       "totalMoves": 1937,
       "steps": 18,
       "gridHash": "1c95df55f93f56",
-      "ms": 3
+      "ms": 4
     },
     {
       "value": 0.5,
@@ -2326,7 +2325,7 @@
       "totalMoves": 6433,
       "steps": 128,
       "gridHash": "00db0e201b7fca",
-      "ms": 18
+      "ms": 17
     },
     {
       "value": 0.6,
@@ -2406,7 +2405,7 @@
       "totalMoves": 5541,
       "steps": 63,
       "gridHash": "0f8b1b034c657f",
-      "ms": 9
+      "ms": 10
     },
     {
       "value": 0.6,
@@ -2422,7 +2421,7 @@
       "totalMoves": 4761,
       "steps": 63,
       "gridHash": "1ea34dcd60714d",
-      "ms": 9
+      "ms": 10
     },
     {
       "value": 0.6,
@@ -2438,7 +2437,7 @@
       "totalMoves": 5480,
       "steps": 65,
       "gridHash": "1c06e1b65bf984",
-      "ms": 10
+      "ms": 9
     },
     {
       "value": 0.6,
@@ -2534,7 +2533,7 @@
       "totalMoves": 6601,
       "steps": 138,
       "gridHash": "0429b0b3e3e771",
-      "ms": 19
+      "ms": 18
     },
     {
       "value": 0.6,
@@ -2614,7 +2613,7 @@
       "totalMoves": 5517,
       "steps": 85,
       "gridHash": "145a66b230726a",
-      "ms": 11
+      "ms": 12
     },
     {
       "value": 0.6,
@@ -2630,7 +2629,7 @@
       "totalMoves": 5528,
       "steps": 79,
       "gridHash": "10044d418bac17",
-      "ms": 11
+      "ms": 12
     },
     {
       "value": 0.7,
@@ -2774,7 +2773,7 @@
       "totalMoves": 13631,
       "steps": 197,
       "gridHash": "1e246470db0104",
-      "ms": 27
+      "ms": 26
     },
     {
       "value": 0.7,
@@ -2806,7 +2805,7 @@
       "totalMoves": 10460,
       "steps": 115,
       "gridHash": "180e100357851d",
-      "ms": 17
+      "ms": 15
     },
     {
       "value": 0.7,
@@ -2822,7 +2821,7 @@
       "totalMoves": 13638,
       "steps": 191,
       "gridHash": "13080c8ef8c931",
-      "ms": 25
+      "ms": 26
     },
     {
       "value": 0.7,
@@ -2838,7 +2837,7 @@
       "totalMoves": 11692,
       "steps": 172,
       "gridHash": "0bd261a2c5aee9",
-      "ms": 24
+      "ms": 23
     },
     {
       "value": 0.7,
@@ -2854,7 +2853,7 @@
       "totalMoves": 11954,
       "steps": 139,
       "gridHash": "062ffa4bc3baf2",
-      "ms": 19
+      "ms": 20
     },
     {
       "value": 0.7,
@@ -2950,7 +2949,7 @@
       "totalMoves": 13380,
       "steps": 246,
       "gridHash": "0d083a9076517d",
-      "ms": 33
+      "ms": 32
     },
     {
       "value": 0.75,
@@ -2998,7 +2997,7 @@
       "totalMoves": 19354,
       "steps": 249,
       "gridHash": "1c1bd27888c1c7",
-      "ms": 33
+      "ms": 34
     },
     {
       "value": 0.75,
@@ -3030,7 +3029,7 @@
       "totalMoves": 14251,
       "steps": 62,
       "gridHash": "01dbc6ef2c51b8",
-      "ms": 11
+      "ms": 10
     },
     {
       "value": 0.75,
@@ -3046,7 +3045,7 @@
       "totalMoves": 16954,
       "steps": 82,
       "gridHash": "086878fa7fee49",
-      "ms": 13
+      "ms": 14
     },
     {
       "value": 0.75,
@@ -3062,7 +3061,7 @@
       "totalMoves": 19585,
       "steps": 119,
       "gridHash": "1c352dc80af7b0",
-      "ms": 19
+      "ms": 18
     },
     {
       "value": 0.75,
@@ -3078,7 +3077,7 @@
       "totalMoves": 19979,
       "steps": 132,
       "gridHash": "0988eec8d4a301",
-      "ms": 20
+      "ms": 19
     },
     {
       "value": 0.75,
@@ -3094,7 +3093,7 @@
       "totalMoves": 25873,
       "steps": 294,
       "gridHash": "1f1b8d20062332",
-      "ms": 40
+      "ms": 41
     },
     {
       "value": 0.75,
@@ -3110,7 +3109,7 @@
       "totalMoves": 20168,
       "steps": 124,
       "gridHash": "0519bd1de41d05",
-      "ms": 20
+      "ms": 19
     },
     {
       "value": 0.75,
@@ -3126,7 +3125,7 @@
       "totalMoves": 20040,
       "steps": 147,
       "gridHash": "12bdfc0887c9ba",
-      "ms": 23
+      "ms": 22
     },
     {
       "value": 0.75,
@@ -3142,7 +3141,7 @@
       "totalMoves": 15812,
       "steps": 122,
       "gridHash": "0acca96ebb2d04",
-      "ms": 19
+      "ms": 18
     },
     {
       "value": 0.75,
@@ -3158,7 +3157,7 @@
       "totalMoves": 19727,
       "steps": 164,
       "gridHash": "0ef93d3faaf6b9",
-      "ms": 25
+      "ms": 23
     },
     {
       "value": 0.75,
@@ -3190,7 +3189,7 @@
       "totalMoves": 23122,
       "steps": 253,
       "gridHash": "16dee0e8434186",
-      "ms": 36
+      "ms": 35
     },
     {
       "value": 0.75,
@@ -3222,7 +3221,7 @@
       "totalMoves": 16528,
       "steps": 114,
       "gridHash": "00cbc23d4d373c",
-      "ms": 18
+      "ms": 17
     },
     {
       "value": 0.75,
@@ -3238,7 +3237,7 @@
       "totalMoves": 19182,
       "steps": 151,
       "gridHash": "108982157e4b6b",
-      "ms": 23
+      "ms": 22
     },
     {
       "value": 0.75,
@@ -3254,7 +3253,7 @@
       "totalMoves": 19271,
       "steps": 173,
       "gridHash": "004c79c07a5a84",
-      "ms": 25
+      "ms": 24
     },
     {
       "value": 0.75,
@@ -3302,7 +3301,7 @@
       "totalMoves": 80625,
       "steps": 153,
       "gridHash": "17af5281282806",
-      "ms": 35
+      "ms": 33
     },
     {
       "value": 0.8,
@@ -3318,7 +3317,7 @@
       "totalMoves": 88393,
       "steps": 152,
       "gridHash": "075f7c399d1e82",
-      "ms": 35
+      "ms": 34
     },
     {
       "value": 0.8,
@@ -3350,7 +3349,7 @@
       "totalMoves": 72074,
       "steps": 166,
       "gridHash": "06a02d5673dd88",
-      "ms": 34
+      "ms": 33
     },
     {
       "value": 0.8,
@@ -3382,7 +3381,7 @@
       "totalMoves": 96477,
       "steps": 201,
       "gridHash": "1f091c78056e94",
-      "ms": 42
+      "ms": 41
     },
     {
       "value": 0.8,
@@ -3462,7 +3461,7 @@
       "totalMoves": 66783,
       "steps": 142,
       "gridHash": "0ff6324645ecf2",
-      "ms": 30
+      "ms": 29
     },
     {
       "value": 0.8,
@@ -3558,7 +3557,7 @@
       "totalMoves": 64312,
       "steps": 126,
       "gridHash": "093cd23bfa45af",
-      "ms": 28
+      "ms": 27
     },
     {
       "value": 0.8,
@@ -3574,7 +3573,7 @@
       "totalMoves": 75824,
       "steps": 166,
       "gridHash": "10c522d985c3e8",
-      "ms": 34
+      "ms": 33
     },
     {
       "value": 0.8,
@@ -3606,7 +3605,7 @@
       "totalMoves": 1783475,
       "steps": 1000,
       "gridHash": "1df91e984b629d",
-      "ms": 406
+      "ms": 407
     },
     {
       "value": 0.85,
@@ -3622,7 +3621,7 @@
       "totalMoves": 1771701,
       "steps": 1000,
       "gridHash": "04c588012edb19",
-      "ms": 403
+      "ms": 412
     },
     {
       "value": 0.85,
@@ -3638,7 +3637,7 @@
       "totalMoves": 1776895,
       "steps": 1000,
       "gridHash": "1817e561f9553d",
-      "ms": 406
+      "ms": 408
     },
     {
       "value": 0.85,
@@ -3654,7 +3653,7 @@
       "totalMoves": 1783406,
       "steps": 1000,
       "gridHash": "17ac86f5cdc586",
-      "ms": 404
+      "ms": 405
     },
     {
       "value": 0.85,
@@ -3670,7 +3669,7 @@
       "totalMoves": 1780306,
       "steps": 1000,
       "gridHash": "05fbeea2ec1dd8",
-      "ms": 403
+      "ms": 402
     },
     {
       "value": 0.85,
@@ -3702,7 +3701,7 @@
       "totalMoves": 1777609,
       "steps": 1000,
       "gridHash": "004548827c124a",
-      "ms": 402
+      "ms": 406
     },
     {
       "value": 0.85,
@@ -3718,7 +3717,7 @@
       "totalMoves": 1786128,
       "steps": 1000,
       "gridHash": "05f2bda908a025",
-      "ms": 404
+      "ms": 408
     },
     {
       "value": 0.85,
@@ -3734,7 +3733,7 @@
       "totalMoves": 1785222,
       "steps": 1000,
       "gridHash": "0a3d967664c4ac",
-      "ms": 406
+      "ms": 405
     },
     {
       "value": 0.85,
@@ -3750,7 +3749,7 @@
       "totalMoves": 1782051,
       "steps": 1000,
       "gridHash": "16c1307418d799",
-      "ms": 406
+      "ms": 405
     },
     {
       "value": 0.85,
@@ -3766,7 +3765,7 @@
       "totalMoves": 1774168,
       "steps": 1000,
       "gridHash": "03f82ce5a551d5",
-      "ms": 406
+      "ms": 402
     },
     {
       "value": 0.85,
@@ -3782,7 +3781,7 @@
       "totalMoves": 1787670,
       "steps": 1000,
       "gridHash": "12017b4941f989",
-      "ms": 406
+      "ms": 405
     },
     {
       "value": 0.85,
@@ -3798,7 +3797,7 @@
       "totalMoves": 1785394,
       "steps": 1000,
       "gridHash": "0fff59d6182785",
-      "ms": 411
+      "ms": 408
     },
     {
       "value": 0.85,
@@ -3814,7 +3813,7 @@
       "totalMoves": 1772176,
       "steps": 1000,
       "gridHash": "09208d7638cc1f",
-      "ms": 502
+      "ms": 429
     },
     {
       "value": 0.85,
@@ -3830,7 +3829,7 @@
       "totalMoves": 1784063,
       "steps": 1000,
       "gridHash": "16db448608cf07",
-      "ms": 427
+      "ms": 413
     },
     {
       "value": 0.85,
@@ -3846,7 +3845,7 @@
       "totalMoves": 1784579,
       "steps": 1000,
       "gridHash": "0faeeba39ddadb",
-      "ms": 404
+      "ms": 412
     },
     {
       "value": 0.85,
@@ -3862,7 +3861,7 @@
       "totalMoves": 1784646,
       "steps": 1000,
       "gridHash": "1de48469b6e879",
-      "ms": 403
+      "ms": 408
     },
     {
       "value": 0.85,
@@ -3878,7 +3877,7 @@
       "totalMoves": 1779296,
       "steps": 1000,
       "gridHash": "0c35ee25abd174",
-      "ms": 431
+      "ms": 420
     },
     {
       "value": 0.85,
@@ -3894,7 +3893,7 @@
       "totalMoves": 1785351,
       "steps": 1000,
       "gridHash": "00632118eaa549",
-      "ms": 413
+      "ms": 428
     },
     {
       "value": 0.85,
@@ -3910,7 +3909,7 @@
       "totalMoves": 1769734,
       "steps": 1000,
       "gridHash": "0b715140d22a23",
-      "ms": 401
+      "ms": 404
     },
     {
       "value": 0.9,
@@ -3926,7 +3925,7 @@
       "totalMoves": 2188270,
       "steps": 1000,
       "gridHash": "0474b196708dab",
-      "ms": 448
+      "ms": 450
     },
     {
       "value": 0.9,
@@ -3942,7 +3941,7 @@
       "totalMoves": 2188731,
       "steps": 1000,
       "gridHash": "1320e6cdd43a70",
-      "ms": 448
+      "ms": 452
     },
     {
       "value": 0.9,
@@ -3958,7 +3957,7 @@
       "totalMoves": 2188561,
       "steps": 1000,
       "gridHash": "1d0abebb59d92f",
-      "ms": 452
+      "ms": 458
     },
     {
       "value": 0.9,
@@ -3974,7 +3973,7 @@
       "totalMoves": 2188372,
       "steps": 1000,
       "gridHash": "04f7f1274d7c07",
-      "ms": 451
+      "ms": 450
     },
     {
       "value": 0.9,
@@ -3990,7 +3989,7 @@
       "totalMoves": 2189205,
       "steps": 1000,
       "gridHash": "03b981e0297d86",
-      "ms": 447
+      "ms": 457
     },
     {
       "value": 0.9,
@@ -4006,7 +4005,7 @@
       "totalMoves": 2189145,
       "steps": 1000,
       "gridHash": "1e264121e92418",
-      "ms": 447
+      "ms": 452
     },
     {
       "value": 0.9,
@@ -4054,7 +4053,7 @@
       "totalMoves": 2187856,
       "steps": 1000,
       "gridHash": "10733f94c187e6",
-      "ms": 457
+      "ms": 450
     },
     {
       "value": 0.9,
@@ -4086,7 +4085,7 @@
       "totalMoves": 2188279,
       "steps": 1000,
       "gridHash": "134b3c3d60eb98",
-      "ms": 449
+      "ms": 465
     },
     {
       "value": 0.9,
@@ -4102,7 +4101,7 @@
       "totalMoves": 2188524,
       "steps": 1000,
       "gridHash": "11b90bf3ff878c",
-      "ms": 448
+      "ms": 455
     },
     {
       "value": 0.9,
@@ -4118,7 +4117,7 @@
       "totalMoves": 2188551,
       "steps": 1000,
       "gridHash": "123b6336ae1bbf",
-      "ms": 448
+      "ms": 449
     },
     {
       "value": 0.9,
@@ -4134,7 +4133,7 @@
       "totalMoves": 2187773,
       "steps": 1000,
       "gridHash": "0a0fdd1f52b85e",
-      "ms": 446
+      "ms": 449
     },
     {
       "value": 0.9,
@@ -4150,7 +4149,7 @@
       "totalMoves": 2187881,
       "steps": 1000,
       "gridHash": "1dd3e69663b884",
-      "ms": 448
+      "ms": 453
     },
     {
       "value": 0.9,
@@ -4182,7 +4181,7 @@
       "totalMoves": 2188492,
       "steps": 1000,
       "gridHash": "0c8108076c4c8a",
-      "ms": 455
+      "ms": 456
     },
     {
       "value": 0.9,
@@ -4198,7 +4197,7 @@
       "totalMoves": 2188068,
       "steps": 1000,
       "gridHash": "1442ea97a5f216",
-      "ms": 470
+      "ms": 463
     },
     {
       "value": 0.9,
@@ -4214,7 +4213,7 @@
       "totalMoves": 2187715,
       "steps": 1000,
       "gridHash": "0535d6328b7df9",
-      "ms": 455
+      "ms": 468
     },
     {
       "value": 0.9,
@@ -4230,10 +4229,10 @@
       "totalMoves": 2188730,
       "steps": 1000,
       "gridHash": "06ded8624a6095",
-      "ms": 482
+      "ms": 468
     }
   ],
   "failed": [],
   "cancelled": false,
-  "runtimeMs": 19532
+  "runtimeMs": 19499
 }
