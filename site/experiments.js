@@ -1,0 +1,6 @@
+// The catalog. One entry per folder in site/, newest first.
+// A plain script (not JSON + fetch) so index.html also works when opened from disk.
+// Fields: slug (= folder name), title, blurb (one line), date (YYYY-MM-DD),
+// tags (optional list), thumb (optional file name inside the folder, e.g. "thumb.webp").
+window.EXPERIMENTS = [
+];

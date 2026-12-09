@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments</title>
+  <meta name="description" content="Small web experiments by Felipe Sabino.">
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f5f2; --fg: #1d1d1f; --muted: #6e6e73; --card: #fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f2f2f2; --muted: #9a9aa0; --card: #1c1c1f; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.4 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+    header { max-width: 1100px; margin: 0 auto; padding: 48px 20px 24px; }
+    h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.02em; }
+    header p { margin: 6px 0 0; color: var(--muted); }
+    main { max-width: 1100px; margin: 0 auto; padding: 0 20px 64px;
+      display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    a.tile { display: block; color: inherit; text-decoration: none; background: var(--card); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .08); transition: transform .15s ease, box-shadow .15s ease; }
+    a.tile:hover, a.tile:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 24px rgb(0 0 0 / .14); }
+    .thumb { aspect-ratio: 16 / 10; display: grid; place-items: center; background-size: cover; background-position: center;
+      color: #fff; font-weight: 700; font-size: 1.3rem; padding: 12px; text-align: center; }
+    .meta { padding: 12px 14px 14px; }
+    .meta h2 { margin: 0; font-size: 1.05rem; }
+    .meta p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .empty { color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { a.tile { transition: none; } a.tile:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Experiments</h1>
+    <p>Small things built for fun.</p>
+  </header>
+  <main id="grid"></main>
+  <script src="experiments.js"></script>
+  <script>
+    const grid = document.getElementById('grid');
+    const list = (window.EXPERIMENTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+    // Fallback tile colour from the slug, so entries without a thumbnail still look distinct.
+    const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+    for (const e of list) {
+      const a = document.createElement('a');
+      a.className = 'tile';
+      a.href = `./${e.slug}/`;
+      const t = document.createElement('div');
+      t.className = 'thumb';
+      if (e.thumb) {
+        t.style.backgroundImage = `url("./${e.slug}/${e.thumb}")`;
+        t.setAttribute('role', 'img');
+        t.setAttribute('aria-label', e.title);
+      } else {
+        const h = hue(e.slug);
+        t.style.background = `linear-gradient(135deg, hsl(${h} 70% 55%), hsl(${(h + 50) % 360} 70% 40%))`;
+        t.textContent = e.title;
+        t.setAttribute('aria-hidden', 'true');
+      }
+      const m = document.createElement('div');
+      m.className = 'meta';
+      m.innerHTML = '<h2></h2><p></p>';
+      m.querySelector('h2').textContent = e.title;
+      m.querySelector('p').textContent = e.blurb || '';
+      a.append(t, m);
+      grid.append(a);
+    }
+    if (!list.length) grid.innerHTML = '<p class="empty">Nothing here yet.</p>';
+  </script>
+</body>
+</html>
