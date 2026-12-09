@@ -37,7 +37,7 @@ const stage = {
   params: { ...FALLBACK }, defs: null, seed: 1,
   worker: null, snap: null, history: [], changes: [],
   queue: Promise.resolve(), busy: false, playing: false, acc: 0, last: 0,
-  selected: null, mask: null, setupInv: null, lastBatchId: null,
+  selected: null, mask: null, setup: null, lastBatchId: null,
 };
 
 function call(type, payload, timeout) {
@@ -82,7 +82,10 @@ async function doStep(n) {
   stage.snap = r;
   stage.history.push(...r.history);
   await refreshExtras();
-  if (stage.setupInv && r.status !== "running") unlock(stage.setupInv); // only after the run ends
+  if (r.status !== "running" && setupStillLoaded()) {
+    unlock(stage.setup.inv); // only after the run ends, and only if nothing was changed by hand
+    if (stage.setup.inv === "H" && stage.name.startsWith("Example: Schelling 1971")) unlock("H2");
+  }
   if (r.status !== "running") stopPlay();
   render();
 }
@@ -257,6 +260,12 @@ $("grid").onclick = async (ev) => {
 };
 
 // ---------- essay: setups, predictions, locked explanations ----------
+/** True if the current run still uses the loaded setup: same parameters, same seed, no mid-run change. */
+function setupStillLoaded() {
+  const su = stage.setup;
+  if (!su || stage.changes.length) return false;
+  return Object.entries(su.values).every(([k, v]) => (k === "seed" ? stage.seed === v : stage.params[k] === v));
+}
 function unlock(inv) {
   for (const d of document.querySelectorAll(`details.found[data-inv="${inv}"]`)) {
     if (d.hasAttribute("data-locked")) { d.removeAttribute("data-locked"); d.querySelector("summary").textContent = "What happened?"; }
@@ -271,7 +280,7 @@ for (const b of document.querySelectorAll("button[data-setup]")) {
     b.classList.add("loaded");
     if ("seed" in setup) stage.seed = setup.seed;
     for (const [k, v] of Object.entries(setup)) if (k !== "seed") stage.params[k] = v;
-    stage.setupInv = b.closest("section").dataset.inv;
+    stage.setup = { inv: b.closest("section").dataset.inv, values: setup };
     syncParamInputs();
     await reset().catch(() => {});
     if (matchMedia("(max-width: 900px)").matches) $("stage").scrollIntoView({ behavior: "smooth" });
@@ -633,7 +642,7 @@ $("nExport").onclick = () => {
 
 // ---------- start ----------
 selectSource("baseline");
-stage.setupInv = "intro"; // the default parameters are the intro setup
+stage.setup = { inv: "intro", values: JSON.parse(document.querySelector("#s-intro button[data-setup]").dataset.setup) }; // the default parameters
 document.querySelector("#s-intro button[data-setup]").classList.add("loaded");
 fillHistory();
 renderNotes();

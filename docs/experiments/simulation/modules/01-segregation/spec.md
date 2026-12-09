@@ -36,14 +36,14 @@ Prototype v2, "explorable essay" (`prototypes/simulation/v2.html`, local only: `
 | Item | Baseline choice | Type |
 |---|---|---|
 | Environment | N×N grid, N = 50 by default | simplifying |
-| Edges | No wrap. Edge cells have 5 neighbours, corners have 3 (as in Schelling 1971). NetLogo wraps. | arbitrary (documented) |
+| Edges | No wrap. Edge cells have 5 neighbours, corners have 3 (as in Schelling 1971). NetLogo wraps. | theoretically motivated (Schelling) |
 | Agents | Two groups, A (blue) and B (orange). One agent per cell at most. | simplifying |
 | Initialisation | Exact counts: round(N²·v) empty cells, round(occupied·a) A agents, the rest B. A uniform random shuffle (init stream) places them. | experimental |
 | Neighbourhood | Moore, 8 cells. Empty cells do not count. | theoretically motivated (Schelling) |
 | Similarity ratio | same / (same + different) among occupied neighbours | definition |
 | No occupied neighbours | The agent is satisfied. | arbitrary (documented) |
 | Satisfaction | ratio ≥ θ (threshold). One θ for all agents. | experimental variable |
-| Relocation | Move to a uniformly random empty cell. The new cell is not checked. | simplifying (differs from Schelling's "nearest satisfying cell") |
+| Relocation | Move to a uniformly random empty cell. The new cell is not checked. | arbitrary (differs from Schelling's "nearest satisfying cell") |
 | Schedule | Random sequential. At step t, list the agents that are unsatisfied. Shuffle the list. Each agent checks again at its turn and moves if it is still unsatisfied. | arbitrary (documented) |
 | Conflicts | None. Moves are sequential, so two agents never pick the same cell. | consequence of the schedule |
 | Time | One step = one pass over the list above. | definition |

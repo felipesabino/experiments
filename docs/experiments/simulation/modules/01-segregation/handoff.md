@@ -11,7 +11,7 @@ Date: 2026-12-09. Status: built and checked by me. The independent validation re
   - investigations A (preferences), B (seeds, with 6 seeds side by side), C (vacancy), D (challenge the rules) and E (first experiment);
   - "Rules versus history".
   - Predictions are optional and save to the notebook.
-  - Explanations stay locked until you run the matching setup.
+  - Explanations stay locked until the matching setup runs to its end with unchanged parameters. The 1971-rule result in "Rules versus history" opens only after the 1971 variant has run that setup.
 - **Lab tabs:** Assumptions (with kind tags and limits), Model (rules and metric formulas), Source & variants (CodeMirror editor), Batch experiments, Notebook, References.
 - **Shared lab code:** `site/simulation/lab/` holds the seeded streams, the worker runtime with its watchdog, and the CodeMirror bundle.
 
@@ -49,7 +49,7 @@ All numbers below are model output from 7 result files: 20 seeds each, run in th
 - **Similarity rises with θ, with jumps:**
   - Median final similarity is 0.572 at θ 0.20 and 0.583 at θ 0.25.
   - It jumps to 0.753 at θ 0.30, then 0.872 at θ 0.50 and 0.973 at θ 0.60.
-  - **Discretisation, observed** (`threshold-fine-baseline.json`): the median is 0.583 at θ 0.25, 0.691 at every θ from 0.26 to 0.285, and 0.753 from 0.286 to 0.30. Each run gives the identical result inside each band. The outcome changes only where θ crosses a neighbour fraction (2/8, 2/7 ≈ 0.2857). Part of the "jump" is therefore an artifact of whole-number neighbour counts. Investigation A reveals this only after the reader runs it.
+  - **Discretisation, observed** (`threshold-fine-baseline.json`): the median is 0.583 at θ 0.25, 0.691 at every θ from 0.26 to 0.285, and 0.753 from 0.286 to 0.30. Each run gives the identical result inside each band. The outcome changes only where θ crosses a neighbour fraction (2/8, 2/7 ≈ 0.2857). So the change happens in steps at these fractions, an effect of whole-number neighbour counts. The fine sweep does not show how much of the size of the change this explains. Investigation A reveals this only after the reader runs it.
 - **Collapse of settling at high θ:**
   - From θ 0.60 to 0.80, all 20 runs settle at 0.97–1.00.
   - At θ 0.85 and 0.90, 0 of 20 runs settle in 1000 steps. Those cities stay mixed (median 0.570 and 0.509).
