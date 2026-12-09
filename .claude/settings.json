@@ -1,5 +1,15 @@
 {
   "permissions": {
-    "additionalDirectories": ["/Users/felipesabino/projects/vault/vault/Projects/experiments"]
+    "additionalDirectories": ["/Users/felipesabino/projects/vault/vault/Projects/experiments"],
+    "deny": [
+      "Bash(ssh:*)", "Bash(scp:*)", "Bash(sftp:*)", "Bash(sudo:*)", "Bash(wget:*)",
+      "Bash(git push origin main:*)", "Bash(git push --force:*)", "Bash(git push -f:*)",
+      "Read(~/.ssh/**)", "Read(~/.aws/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"" }] }
+    ]
   }
 }
