@@ -22,7 +22,7 @@
 
   <section id="s-intro" data-inv="intro">
     <h1>Can tolerant people build a segregated city by accident?</h1>
-    <p>In 1971 the economist Thomas Schelling published a toy city on a board of squares. Each square held a household of one of two kinds, or stayed empty. Each household looked only at its eight nearest squares. If too few of its neighbours were like itself, it moved.</p>
+    <p>In 1971 Thomas Schelling published a toy city on a board of squares. Each square held a household of one of two kinds, or stayed empty. Each household looked only at its eight nearest squares. If too few of its neighbours were like itself, it moved.</p>
     <p>No household's rule mentions the shape of the city. Each household asks a small, local question. The interesting question is what the <i>city</i> looks like after everybody answers it.</p>
     <p>The board on the right runs a version of that model. Blue and orange are two abstract groups. Pale squares are empty homes. Click any household to see what it sees.</p>
     <div class="card predict" data-pred="intro">
@@ -61,7 +61,7 @@
       <button data-setup='{"threshold":0.3,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>30%</button>
       <button data-setup='{"threshold":0.5,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>50%</button>
       <button data-setup='{"threshold":0.75,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>75%</button>
-      <button data-setup='{"threshold":0.85,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>85%</button>
+      <button data-setup='{"threshold":0.85,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}' data-key="85">85%</button>
     </div>
     <div class="card"><h4>Procedure</h4><ol><li>Load each θ, then run to the end.</li><li>Note final similarity, steps and status for each.</li><li>Then do it properly: Lab → Batch, sweep θ from 0.1 to 0.9 with 10 or more seeds.</li></ol>
       <h4>Watch</h4> Mean similarity, status (settled / not settled), steps to settle.
@@ -69,10 +69,15 @@
       <h4>Other explanations</h4> Before you trust a pattern in the outcome, ask if it comes from the behaviour you care about, or from a detail of the implementation (grid, neighbourhood, schedule, stopping rule).
       <h4>Challenge</h4> Pick the detail you trust least in the Assumptions table and change it in the source. Does the pattern survive?</div>
     <details class="found" data-inv="A" data-locked><summary>What happened? (opens when a setup here has run to the end)</summary>
-      <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, 20 seeds per θ): median final similarity was 0.57 at θ = 0.20 and 0.58 at 0.25, then 0.75 at 0.30 and 0.87 at 0.50. From 0.60 to 0.80, every run settled at 0.97–1.00, but it took longer (medians of 83–165 steps). At 0.85 and 0.90, no run settled within 1000 steps, and those cities stayed mixed (0.50–0.58).</div>
+      <div class="obs"><b>Observed in this model</b> (50×50, 10% empty, 20 seeds per θ): median final similarity was 0.57 at θ = 0.20 and 0.58 at 0.25, then 0.75 at 0.30 and 0.87 at 0.50. From 0.60 to 0.80, every run settled at 0.97–1.00, but it took longer (medians of 83–165 steps).</div>
       <p><b>Something to test:</b> a household has at most 8 occupied neighbours, so its share of similar neighbours can only take values such as 0, 1/8, 1/7, 1/6, … 1. A threshold that moves in 1% steps only matters when it crosses one of these fractions (for example 2/8 = 0.25 and 2/7 ≈ 0.286). A jump can be a real tipping point, or an artifact of whole-number counts. Sweep θ = 0.25, 0.26, 0.28, 0.29 in the batch runner, or change the neighbourhood size in the source, to tell them apart.</p>
+      <div class="theory"><b>From the literature:</b> Schelling (1971) found "slight" segregation at a demand of about one third and "striking" segregation at one half, on a small board with different rules (see "Rules versus history" below). Physics studies map a related Schelling-type model's regimes (frozen, segregated, mixed) as phases that depend on tolerance and vacancy (Gauvin, Vannimenus &amp; Nadal 2009).</div>
+    </details>
+    <details class="found" data-inv="A:85" data-locked><summary>And at θ 85%? (opens when the θ 85% setup has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (20 seeds per θ): at 0.85 and 0.90, no run settled within 1000 steps, and those cities stayed mixed (0.50–0.58).</div>
+    </details>
+    <details class="found" data-inv="A:fine" data-locked><summary>And the fine sweep? (opens when a batch sweep of θ with the baseline, including a value between 0.25 and 0.30, has finished)</summary>
       <div class="obs"><b>Observed in this model</b> (fine sweep, 20 seeds): the median was 0.583 at θ = 0.25, then 0.691 at each tested θ from 0.26 to 0.285, and 0.753 at each tested θ from 0.286 to 0.30. The outcome changes only where θ crosses a fraction such as 2/8 or 2/7 ≈ 0.2857. Between them it does not change at all.</div>
-      <div class="theory"><b>From the literature:</b> Schelling (1971) found "slight" segregation at a demand of about one third and "striking" segregation at one half, on a small board with different rules (see "Rules versus history" below). Physics studies map the model's regimes (frozen, segregated, mixed) as phases that depend on tolerance and vacancy (Gauvin, Vannimenus &amp; Nadal 2009).</div>
     </details>
   </section>
 
@@ -109,12 +114,12 @@
       <div class="saved"></div>
     </div>
     <div class="setup"><span class="label">Load vacancy (θ 30%):</span>
-      <button data-setup='{"threshold":0.3,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}'>2%</button>
+      <button data-setup='{"threshold":0.3,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}' data-key="30-2">2%</button>
       <button data-setup='{"threshold":0.3,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}'>10%</button>
       <button data-setup='{"threshold":0.3,"vacancy":0.4,"shareA":0.5,"size":50,"seed":1}'>40%</button>
       <span class="label">θ 70%:</span>
-      <button data-setup='{"threshold":0.7,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}'>2%</button>
-      <button data-setup='{"threshold":0.7,"vacancy":0.4,"shareA":0.5,"size":50,"seed":1}'>40%</button>
+      <button data-setup='{"threshold":0.7,"vacancy":0.02,"shareA":0.5,"size":50,"seed":1}' data-key="70-2">2%</button>
+      <button data-setup='{"threshold":0.7,"vacancy":0.4,"shareA":0.5,"size":50,"seed":1}' data-key="70-40">40%</button>
     </div>
     <div class="card"><h4>Procedure</h4><ol><li>Load each vacancy and run it to the end.</li><li>Repeat with the θ 70% buttons.</li><li>For a real answer: Lab → Batch, sweep parameter "vacancy" with θ fixed in "Fixed parameters".</li></ol>
       <h4>Watch</h4> Steps to the end, moves per step, status, and mean similarity at the end.
@@ -122,8 +127,17 @@
       <h4>Other explanations</h4> Vacancy also changes how many neighbours each household has. An effect of "housing" can be an effect of fewer neighbours.
       <h4>Challenge</h4> Real moves cost money and are limited. Let households see only 10 random empty homes and pick the best one. Does the effect of vacancy change?</div>
     <details class="found" data-inv="C" data-locked><summary>What happened? (opens when a setup here has run to the end)</summary>
-      <div class="obs"><b>Observed in this model</b> (50×50, 20 seeds): at θ = 0.30, the vacancy hardly changed the final similarity (medians 0.74–0.79 from 2% to 60% empty). But with 2% empty, 5 of 20 runs did not settle within 1000 steps. At θ = 0.70, 2% empty never settled (0 of 20), yet those cities were already strongly sorted at the 1000-step cutoff (median similarity 0.988, range 0.980–0.997): a few households kept moving. With 40% empty, every run settled in 23–46 steps.</div>
+      <div class="obs"><b>Observed in this model</b> (50×50, 20 seeds): at θ = 0.30, the vacancy hardly changed the final similarity (medians 0.74–0.79 from 2% to 60% empty).</div>
       <div class="theory"><b>From the literature:</b> Schelling (1971) worked with about 25–30% empty squares to allow movement. Gauvin et al. (2009) report that vacancy moves the boundaries between regimes, and that very high vacancy dilutes segregation.</div>
+    </details>
+    <details class="found" data-inv="C:30-2" data-locked><summary>And θ 30% with 2% empty? (opens when that setup has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (20 seeds): with 2% empty, 5 of 20 runs did not settle within 1000 steps.</div>
+    </details>
+    <details class="found" data-inv="C:70-2" data-locked><summary>And θ 70% with 2% empty? (opens when that setup has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (20 seeds): no run settled (0 of 20), yet those cities were already strongly sorted at the 1000-step cutoff (median similarity 0.988, range 0.980–0.997): a few households kept moving.</div>
+    </details>
+    <details class="found" data-inv="C:70-40" data-locked><summary>And θ 70% with 40% empty? (opens when that setup has run to the end)</summary>
+      <div class="obs"><b>Observed in this model</b> (20 seeds): every run settled, in 23–46 steps.</div>
     </details>
   </section>
 
@@ -157,7 +171,7 @@
     <div class="card"><h4>Procedure</h4><ol><li>Run the setup on the baseline. Then load <i>Example: Schelling 1971 relocation</i> in the Lab and run it again.</li><li>In Lab → Batch, compare both models over 20 seeds.</li><li>Which rule difference matters most? Is "slight" or "strong" the right word for each?</li></ol></div>
     <details class="found" data-inv="H" data-locked><summary>What happened with the baseline? (opens when this setup has run to the end)</summary>
       <div class="obs"><b>Observed in this model</b> (baseline, 16×16, 30% empty, θ = 0.34, 20 seeds): median final similarity 0.81 (range 0.75–0.86), against about 0.50 for a random city.</div>
-      <p>Now run the same setup with <i>Example: Schelling 1971 relocation</i> (Lab → Source → Run on stage, then press "Load this setup" again). The next block opens when that run ends.</p>
+      <p>Now run the same setup with <i>Example: Schelling 1971 relocation</i> (Lab → Source → Run on stage, then press the "θ 34%, 16×16, 30% empty" button again). The next block opens when that run ends.</p>
     </details>
     <details class="found" data-inv="H2" data-locked><summary>What happened with the 1971 rule? (opens when the 1971 variant has run this setup to the end)</summary>
       <div class="obs"><b>Observed in this model</b> (16×16, 30% empty, θ = 0.34, 20 seeds): the Schelling-1971 relocation variant ended at a median of 0.72 (0.68–0.75). That is lower than the baseline, but still well above 0.50. On 50×50 with 10% empty, the variant was also lower at every θ up to 0.60. From θ = 0.70 up, it stopped after 2 steps in all 20 runs: no empty home satisfied any unsatisfied household ("stuck"), so the city stayed mixed.</div>
@@ -226,22 +240,23 @@
   </nav>
 
   <div class="pane on" id="pane-assumptions">
+    <p class="hint">Kind: <b>experimental</b> = the variable the question is about · <b>from Schelling</b> = follows the 1971 paper · <b>simplifying</b> = a simplification of reality · <b>definition</b> = how a word or measure is defined · <b>arbitrary</b> = an implementation choice with no theory behind it.</p>
     <table class="t">
       <tr><th>Item</th><th>Baseline choice</th><th>Kind</th><th>Why it is here</th><th>Necessary or convenient?</th><th>How it could matter / how to test</th></tr>
       <tr><td>Space</td><td>Square grid, N×N homes</td><td><span class="tag simplifying">simplifying</span></td><td>Keeps neighbourhoods identical and easy to inspect.</td><td>Convenient</td><td>Real cities have streets, blocks, distance. Try other N; edge effects shrink as N grows.</td></tr>
       <tr><td>Edges</td><td>No wrap. Edge homes have 5 neighbours, corners 3. NetLogo's version wraps.</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971), who treated bounded edges as realistic.</td><td>Convenient</td><td>Edge households have fewer neighbours, so their shares jump more. Make the grid wrap in the source.</td></tr>
       <tr><td>Groups</td><td>Two groups, one trait, one preference</td><td><span class="tag simplifying">simplifying</span></td><td>The smallest case where the question makes sense.</td><td>Necessary for this question</td><td>Fewer traits means fewer reasons to move; with more groups, "similar" becomes rarer and thresholds bite harder. Add a third group.</td></tr>
-      <tr><td>Start</td><td>Exact counts of empty / A / B homes, placed in a uniform random order</td><td><span class="tag experimental">experimental</span></td><td>A start with no structure, so any structure at the end comes from the rules.</td><td>Necessary for the question</td><td>Schelling notes that the start "makes some difference". Start from a segregated city instead.</td></tr>
+      <tr><td>Start</td><td>Exact counts of empty / A / B homes, placed in a uniform random order</td><td><span class="tag simplifying">simplifying</span></td><td>A start with no structure, so any structure at the end comes from the rules.</td><td>Necessary for the question</td><td>Schelling notes that the start "makes some difference". Start from a segregated city instead.</td></tr>
       <tr><td>Neighbourhood</td><td>The 8 surrounding homes (Moore)</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971).</td><td>Convenient</td><td>The size of the neighbourhood sets which shares are possible. Try von Neumann (4) or 5×5 (24).</td></tr>
       <tr><td>Empty homes</td><td>Do not count as neighbours</td><td><span class="tag theory">from Schelling</span></td><td>Follows Schelling (1971).</td><td>Convenient</td><td>If empty homes counted as "different", households near gaps would be less satisfied and the city would move more. Count them as "different" and compare.</td></tr>
       <tr><td>No neighbours</td><td>A household with no occupied neighbours is satisfied</td><td><span class="tag arbitrary">arbitrary</span></td><td>A share with zero neighbours is undefined; some rule is needed.</td><td>A choice is necessary; this one is not</td><td>Rare in a random start (about 0.6⁸ ≈ 2% of households even at 60% empty), but it can grow as neighbours move away. Make isolation unsatisfying.</td></tr>
       <tr><td>Preference</td><td>Satisfied if similar / occupied ≥ θ; the same θ for everyone</td><td><span class="tag experimental">experimental</span></td><td>θ is the variable the question is about.</td><td>Necessary</td><td>One shared θ makes every household react at the same fractions; mixed θ smooths or shifts those reactions. See the mixed-thresholds example.</td></tr>
       <tr><td>Relocation</td><td>Jump to a uniformly random empty home; the new home is not checked</td><td><span class="tag arbitrary">arbitrary</span></td><td>Simple. NetLogo's version also moves without checking the new home. It differs from Schelling's rule.</td><td>Convenient</td><td>A random destination can make a household unsatisfied again, so runs last longer and can fail to settle. Schelling 1971 moved to the nearest satisfying square. See the 1971 example.</td></tr>
-      <tr><td>Moving cost and knowledge</td><td>Moving is free; every empty home is known</td><td><span class="tag simplifying">simplifying</span></td><td>Removes markets and search from the question.</td><td>Convenient</td><td>Free, fully informed moves let households react fast; costs or limited search would slow or stop sorting. Add a cost or sample only k empty homes.</td></tr>
+      <tr><td>Moving cost and knowledge</td><td>Moving is free; every empty home is known</td><td><span class="tag simplifying">simplifying</span></td><td>Removes markets and search from the question.</td><td>Convenient</td><td>Free, fully informed moves let households react fast; costs or limited search could slow or stop sorting. Add a cost or sample only k empty homes.</td></tr>
       <tr><td>Schedule</td><td>Random sequential: each step lists the unsatisfied, shuffles them, and each one re-checks at its turn and moves at most once</td><td><span class="tag arbitrary">arbitrary</span></td><td>Avoids conflicts over the same home; random order avoids a fixed scan bias.</td><td>A choice is necessary; this one is not</td><td>Schelling's order was not fixed. Try simultaneous moves or a fixed scan order.</td></tr>
       <tr><td>Conflicts</td><td>None: moves happen one at a time</td><td><span class="tag definition">definition</span></td><td>Consequence of the sequential schedule.</td><td>Necessary, given the sequential schedule</td><td>Simultaneous moves would let two households pick one home and could make the city oscillate. Implement a simultaneous update with a tie-break rule and compare.</td></tr>
       <tr><td>Randomness</td><td>One seed makes two streams: <code>init</code> (placement) and <code>dynamics</code> (order, destinations). Rendering, speed and inspection use neither.</td><td><span class="tag definition">definition</span></td><td>Reproducibility: the same seed gives the same run.</td><td>Necessary for experiments</td><td>If rendering or inspection drew random numbers, the same seed would give different runs at different speeds. Tests check that 1×40 steps equals 40×1 steps, and that inspection does not change a run.</td></tr>
-      <tr><td>Stopping</td><td>Settled: nobody unsatisfied. Stuck: unsatisfied remain but nobody moved. Not settled: max steps reached.</td><td><span class="tag definition">definition</span></td><td>A run must end; max steps keeps the batch finite.</td><td>A choice is necessary</td><td>Max steps is a choice; a run that has "not settled" at 1000 may settle at 5000.</td></tr>
+      <tr><td>Stopping</td><td>Settled: nobody unsatisfied. Stuck: unsatisfied remain but nobody moved. Not settled: max steps reached.</td><td><span class="tag definition">definition</span></td><td>A run must end; max steps keeps the batch finite.</td><td>A choice is necessary</td><td>Max steps is a choice; a run that has "not settled" at 1000 may settle at 5000. Raise max steps to 5000 and re-run the runs that did not settle.</td></tr>
     </table>
     <div class="card"><h4>Limits of this module</h4><ul>
       <li><b>Verification is not validation.</b> The tests check that the code does what the rules say. They do not check that the rules describe a real city.</li>
@@ -277,7 +292,7 @@
     <div class="err" id="srcErr"></div>
     <pre class="diff" id="diff" hidden></pre>
     <div class="editor-wrap" id="editor"></div>
-    <p class="hint">The source is one function that returns the model. The worker gives it <code>rng.init()</code> for setup and <code>rng.dynamics()</code> for everything else. <code>Math.random</code>, the network and storage are blocked. A call that runs longer than 2 s (10 s per batch run) stops the worker. "Restore baseline" puts the baseline back on the stage and in the editor; it never deletes saved variants, results or notes.</p>
+    <p class="hint">The source is one function that returns the model. The worker gives it <code>rng.init()</code> for setup and <code>rng.dynamics()</code> for everything else. <code>Math.random</code>, the network and storage are blocked. A call that runs longer than 2 s (by default 10 s per batch run) stops the worker. "Restore baseline" puts the baseline back on the stage and in the editor; it never deletes saved variants, results or notes.</p>
   </div>
 
   <div class="pane" id="pane-batch">

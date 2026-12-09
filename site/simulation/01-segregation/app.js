@@ -84,7 +84,7 @@ async function doStep(n) {
   await refreshExtras();
   if (r.status !== "running" && setupStillLoaded()) {
     // Only after the run ends, with the setup unchanged, and with the model the explanation describes.
-    if (stage.hash === BASE_HASH) unlock(stage.setup.inv);
+    if (stage.hash === BASE_HASH) { unlock(stage.setup.inv); if (stage.setup.key) unlock(stage.setup.inv + ":" + stage.setup.key); }
     if (stage.setup.inv === "H" && stage.hash === S1971_HASH) unlock("H2");
   }
   if (r.status !== "running") stopPlay();
@@ -271,7 +271,7 @@ const BASE_HASH = hashOf(BASE_SOURCE);
 const S1971_HASH = hashOf(EXAMPLES.find((v) => v.id === "example-schelling-1971").source);
 function unlock(inv) {
   for (const d of document.querySelectorAll(`details.found[data-inv="${inv}"]`)) {
-    if (d.hasAttribute("data-locked")) { d.removeAttribute("data-locked"); d.querySelector("summary").textContent = "What happened?"; }
+    if (d.hasAttribute("data-locked")) { d.removeAttribute("data-locked"); const s = d.querySelector("summary"); s.textContent = s.textContent.replace(/\s*\(opens[^)]*\)$/, ""); }
   }
 }
 for (const d of document.querySelectorAll("details.found")) d.addEventListener("toggle", () => { if (d.open && d.hasAttribute("data-locked")) d.open = false; });
@@ -283,7 +283,7 @@ for (const b of document.querySelectorAll("button[data-setup]")) {
     b.classList.add("loaded");
     if ("seed" in setup) stage.seed = setup.seed;
     for (const [k, v] of Object.entries(setup)) if (k !== "seed") stage.params[k] = v;
-    stage.setup = { inv: b.closest("section").dataset.inv, values: setup };
+    stage.setup = { inv: b.closest("section").dataset.inv, key: b.dataset.key, values: setup };
     syncParamInputs();
     await reset().catch(() => {});
     if (matchMedia("(max-width: 900px)").matches) $("stage").scrollIntoView({ behavior: "smooth" });
@@ -525,6 +525,8 @@ $("bRun").onclick = async () => {
   stage.lastBatchId = record.id;
   fillHistory();
   unlock("E");
+  // The fine-sweep result describes the baseline swept across the 2/8 to 2/7 band.
+  if (cfg.sweep.param === "threshold" && record.model.hash === BASE_HASH && !res.cancelled && !record.failed.length && cfg.sweep.values.some((v) => v > 0.25 && v < 0.3)) unlock("A:fine");
 };
 $("bCancel").onclick = () => batchCtl && batchCtl.cancel();
 

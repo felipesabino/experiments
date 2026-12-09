@@ -23,4 +23,13 @@ r.A_lockedWithVariant = await locked("A");
 await p.click('#tabs button[data-pane="source"]'); await p.click("#restore"); await p.waitForTimeout(800);
 await p.click("#multiplesBtn"); await p.waitForTimeout(3000);
 r.B_lockedWithOtherParams = await locked("B");
+// per-setup blocks: the A 20% run opens A, not A:85; the C 30%/10% run opens C, not its sub-blocks
+await p.click('#s-a button[data-setup*="0.2,"]'); await p.waitForTimeout(300); await runToEnd();
+r.A_open = !(await locked("A")); r.A85_locked = await locked("A:85"); r.Afine_locked = await locked("A:fine");
+await p.click('#s-c button[data-setup*="\\"vacancy\\":0.1"]'); await p.waitForTimeout(300); await runToEnd();
+r.C_open = !(await locked("C")); r.C702_locked = await locked("C:70-2"); r.C302_locked = await locked("C:30-2");
+// a baseline batch sweep of θ across the 2/8..2/7 band opens A:fine
+await p.click('#tabs button[data-pane="batch"]'); await p.selectOption("#bParam", "threshold"); await p.fill("#bValues", "0.27"); await p.fill("#bSeeds", "2");
+await p.click("#bRun"); await p.waitForFunction(() => !document.getElementById("bRun").disabled, null, { timeout: 30000 });
+r.Afine_openAfterBatch = !(await locked("A:fine"));
 console.log(JSON.stringify({ ...r, errors })); await b.close(); })();
