@@ -268,11 +268,16 @@ function setupStillLoaded() {
   return Object.entries(su.values).every(([k, v]) => (k === "seed" ? stage.seed === v : stage.params[k] === v));
 }
 const BASE_HASH = hashOf(BASE_SOURCE);
+const finishedBatches = [];
 const S1971_HASH = hashOf(EXAMPLES.find((v) => v.id === "example-schelling-1971").source);
 function unlock(inv) {
-  for (const d of document.querySelectorAll(`details.found[data-inv="${inv}"]`)) {
-    if (d.hasAttribute("data-locked")) { d.removeAttribute("data-locked"); const s = d.querySelector("summary"); s.textContent = s.textContent.replace(/\s*\(opens[^)]*\)$/, ""); }
-  }
+  for (const d of document.querySelectorAll(`details.found[data-inv="${inv}"]`)) openFound(d);
+}
+function openFound(d) {
+  if (!d.hasAttribute("data-locked")) return;
+  d.removeAttribute("data-locked");
+  const s = d.querySelector("summary");
+  s.textContent = s.textContent.replace(/\s*\(opens[^)]*\)$/, "");
 }
 for (const d of document.querySelectorAll("details.found")) d.addEventListener("toggle", () => { if (d.open && d.hasAttribute("data-locked")) d.open = false; });
 
@@ -525,8 +530,13 @@ $("bRun").onclick = async () => {
   stage.lastBatchId = record.id;
   fillHistory();
   unlock("E");
-  // The fine-sweep result describes the baseline swept across the 2/8 to 2/7 band.
-  if (cfg.sweep.param === "threshold" && record.model.hash === BASE_HASH && !res.cancelled && !record.failed.length && cfg.sweep.values.some((v) => v > 0.25 && v < 0.3)) unlock("A:fine");
+  if (!res.cancelled && !record.failed.length && (cfg.fixed.maxSteps ?? 1000) >= 1000) {
+    finishedBatches.push({ hash: record.model.hash, param: cfg.sweep.param, fixed: cfg.fixed, values: cfg.sweep.values });
+    // A block with data-batch opens when every batch it describes has finished: same model, parameter, fixed values, and all its swept values.
+    const has = (q) => finishedBatches.some((b) => b.hash === (q.model === "1971" ? S1971_HASH : BASE_HASH) && b.param === q.param
+      && Object.entries(q.fixed).every(([k, v]) => b.fixed[k] === v) && q.values.every((v) => b.values.some((x) => Math.abs(x - v) < 1e-9)));
+    for (const d of document.querySelectorAll("details.found[data-batch][data-locked]")) if (JSON.parse(d.dataset.batch).every(has)) openFound(d);
+  }
 };
 $("bCancel").onclick = () => batchCtl && batchCtl.cancel();
 

@@ -11,7 +11,7 @@ Date: 2026-12-09. Status: built and checked by me. The independent validation re
   - investigations A (preferences), B (seeds, with 6 seeds side by side), C (vacancy), D (challenge the rules) and E (first experiment);
   - "Rules versus history".
   - Predictions are optional and save to the notebook.
-  - Explanations stay locked until the matching setup runs to its end with unchanged parameters. The 1971-rule result in "Rules versus history" opens only after the 1971 variant has run that setup.
+  - Explanations stay locked until the matching setup runs to its end with unchanged parameters. The 1971-rule result in "Rules versus history" opens only after the 1971 variant has run that setup. Each button has its own result block. Sweep summaries open only when a finished batch with the same model, fixed parameters and swept values has run.
 - **Lab tabs:** Assumptions (with kind tags and limits), Model (rules and metric formulas), Source & variants (CodeMirror editor), Batch experiments, Notebook, References.
 - **Shared lab code:** `site/simulation/lab/` holds the seeded streams, the worker runtime with its watchdog, and the CodeMirror bundle.
 
