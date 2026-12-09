@@ -122,3 +122,12 @@ test("step does not use the init stream", () => {
   for (let i = 0; i < 5; i++) model.step(s, guarded);
   assert.equal(initCalls, 0);
 });
+
+test("each agent re-checks at its turn: some listed agents end up satisfied and stay", () => {
+  const p = defaults(model, { size: 50, threshold: 0.5, seed: 1 });
+  const rng = lab.seedStreams(1), s = model.init(p, rng);
+  const unsatisfiedAtStart = model.measure(s).unsatisfied;
+  model.step(s, rng);
+  assert.ok(unsatisfiedAtStart > 0);
+  assert.ok(s.lastMoves < unsatisfiedAtStart, `${s.lastMoves} moves of ${unsatisfiedAtStart}`);
+});
