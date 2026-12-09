@@ -1,6 +1,6 @@
 # Module 01 — handoff
 
-Date: 2026-12-09. Status: built and checked by me. The independent validation results are in `tasks.md`. Module 02 is not started; it needs your approval.
+Date: 2026-12-09. Status: all 10 tasks passed independent validation (see `tasks.md`). Module 02 is not started; it needs your approval.
 
 ## 1. What was built
 
@@ -109,7 +109,7 @@ All numbers below are model output from 7 result files: 20 seeds each, run in th
 
 ## 9. Deviations from the brief and spec
 
-- Stage 7 used 5 validator agents, each for 2 related tasks, not 1 agent per task. No validator checked code it wrote.
+- Stage 7 used 5 validator agents, each for 2 related tasks, not 1 agent per task. No validator checked code it wrote. Task 6 (the essay) needed 6 review rounds plus a narrow re-check before it passed; the fixes moved every result into a block that opens only for its own setup or batch.
 
 - The prototype layout became v2 (essay), as you chose. The Lab is a section below the essay, not side panels.
 - Example variants are text patches over the baseline, not separate files. The diff then shows only the changed mechanism.
