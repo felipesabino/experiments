@@ -9,6 +9,11 @@ const r = {};
 await p.click('#s-c button[data-setup*="\\"vacancy\\":0.1"]'); await p.waitForTimeout(300);
 await p.$eval("#threshold", el => { el.value = 0.5; el.dispatchEvent(new Event("change")); }); await p.waitForTimeout(300);
 await runToEnd(); r.manualChangeKeepsLocked = await locked("C:30-10"); r.introStillLocked = await locked("intro");
+// fresh: the 1971 variant on the History setup must not open H2 while H is locked
+await p.click('#tabs button[data-pane="source"]'); await p.selectOption("#variantSel", "example-schelling-1971"); await p.click("#runSource"); await p.waitForTimeout(800);
+await p.click('#s-history button[data-setup]'); await p.waitForTimeout(300); await runToEnd();
+r.H2_lockedBeforeH = await locked("H2") && await locked("H");
+await p.click('#tabs button[data-pane="source"]'); await p.click("#restore"); await p.waitForTimeout(800);
 // H with baseline -> H opens, H2 stays locked
 await p.click('#s-history button[data-setup]'); await p.waitForTimeout(300); await runToEnd();
 r.H_open = !(await locked("H")); r.H2_lockedAfterBaseline = await locked("H2");

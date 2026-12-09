@@ -63,7 +63,7 @@
       <button data-setup='{"threshold":0.75,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}' data-key="75">75%</button>
       <button data-setup='{"threshold":0.85,"vacancy":0.1,"shareA":0.5,"size":50,"seed":1}' data-key="85">85%</button>
     </div>
-    <div class="card"><h4>Procedure</h4><ol><li>Load each θ, then run to the end.</li><li>Note final similarity, steps and status for each.</li><li>Then do it properly: Lab → Batch, sweep θ from 0.1 to 0.9 with 10 or more seeds (the default batch).</li></ol>
+    <div class="card"><h4>Procedure</h4><ol><li>Load each θ, then run to the end.</li><li>Note final similarity, steps and status for each.</li><li>Then do it properly: Lab → Batch, sweep θ from 0.1 to 0.9 with 20 seeds (the default batch).</li></ol>
       <h4>Watch</h4> Mean similarity, status (settled / not settled), steps to settle.
       <h4>Interpret</h4><ul><li>Is the change smooth? Plot it in your head, then check it in the batch runner.</li><li>For each θ, did the run settle, get stuck, or hit max steps? Record the status with the number.</li><li>Compare the end city with the start (<i>Show start</i>). What changed, and what did not?</li></ul>
       <h4>Other explanations</h4> Before you trust a pattern in the outcome, ask if it comes from the behaviour you care about, or from a detail of the implementation (grid, neighbourhood, schedule, stopping rule).
@@ -203,7 +203,7 @@
       <div class="obs"><b>Observed in this model</b> (baseline, 16×16, 30% empty, θ = 0.34, 20 seeds): median final similarity 0.81 (range 0.75–0.86), against about 0.50 for a random city.</div>
       <p>Now run the same setup with <i>Example: Schelling 1971 relocation</i> (Lab → Source → Run on stage, then press the "θ 34%, 16×16, 30% empty" button again). The next block opens when that run ends.</p>
     </details>
-    <details class="found" data-inv="H2" data-locked><summary>What happened with the 1971 rule? (opens when the 1971 variant has run this setup to the end)</summary>
+    <details class="found" data-inv="H2" data-locked><summary>What happened with the 1971 rule? (opens when the 1971 variant has run this setup to the end, after the baseline block above has opened)</summary>
       <div class="obs"><b>Observed in this model</b> (16×16, 30% empty, θ = 0.34, 20 seeds): the Schelling-1971 relocation variant ended at a median of 0.72 (0.68–0.75). That is lower than the baseline, but still well above 0.50.</div>
     </details>
     <details class="found" data-inv="H:small" data-batch='[{"model":"base","param":"threshold","fixed":{"size":16,"vacancy":0.3,"shareA":0.5},"values":[0.34,0.5]},{"model":"1971","param":"threshold","fixed":{"size":16,"vacancy":0.3,"shareA":0.5},"values":[0.34,0.5]}]' data-locked><summary>Both rules at θ 0.34 and 0.5? (opens when both models have run the 16×16 batch in step 2)</summary>

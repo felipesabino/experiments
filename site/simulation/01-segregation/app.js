@@ -85,7 +85,8 @@ async function doStep(n) {
   if (r.status !== "running" && setupStillLoaded()) {
     // Only after the run ends, with the setup unchanged, and with the model the explanation describes.
     if (stage.hash === BASE_HASH) { unlock(stage.setup.inv); if (stage.setup.key) unlock(stage.setup.inv + ":" + stage.setup.key); }
-    if (stage.setup.inv === "H" && stage.hash === S1971_HASH) unlock("H2");
+    // H2 compares with the baseline, so it waits for the baseline run (H) too.
+    if (stage.setup.inv === "H" && stage.hash === S1971_HASH && !document.querySelector('details.found[data-inv="H"]').hasAttribute("data-locked")) unlock("H2");
   }
   if (r.status !== "running") stopPlay();
   render();
