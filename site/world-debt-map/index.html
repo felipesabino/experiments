@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who owes whom: developing-country debt 1970–2024</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  :root { --bil:#7F77DD; --chn:#D85A30; --mul:#1D9E75; --bnd:#BA7517; --bnk:#D4537E; --res:#378ADD; --ink:#2C2C2A; --mut:#5F5E5A; --line:#D3D1C7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui, sans-serif; color:var(--ink); background:#FAFAF7; display:grid; grid-template-columns:1fr 340px; height:100vh; }
+  main { position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  header { padding:12px 16px 0; }
+  h1 { font-size:18px; font-weight:500; margin:0; }
+  .stats { color:var(--mut); font-size:13px; }
+  .stats b { color:var(--ink); font-weight:500; }
+  #map { flex:1; width:100%; display:block; }
+  .country { stroke:#fff; stroke-width:.4; cursor:pointer; }
+  .country.sel { stroke:var(--ink); stroke-width:1.2; }
+  .arc { fill:none; stroke-linecap:round; opacity:.55; pointer-events:stroke; }
+  .arc:hover { opacity:1; }
+  .arc.res { stroke-dasharray:4 4; opacity:.7; }
+  @keyframes back { to { stroke-dashoffset:16; } }
+  @media (prefers-reduced-motion: no-preference) { .arc.res { animation:back 1s linear infinite; } }
+  .hub { stroke:#fff; stroke-width:1; cursor:pointer; }
+  .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:8px 16px 12px; border-top:1px solid var(--line); background:#fff; }
+  .controls input[type=range] { flex:1; min-width:200px; }
+  #year { font-size:22px; font-weight:500; width:56px; font-variant-numeric:tabular-nums; }
+  #event { position:absolute; left:16px; top:96px; max-width:380px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:13px; }
+  #event:empty { display:none; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--mut); }
+  .legend label { display:flex; gap:4px; align-items:center; cursor:pointer; }
+  .sw { width:12px; height:4px; border-radius:2px; display:inline-block; }
+  aside { border-left:1px solid var(--line); background:#fff; padding:16px; overflow-y:auto; }
+  aside h2 { font-size:16px; font-weight:500; margin:0 0 4px; }
+  aside h3 { font-size:13px; font-weight:500; margin:16px 0 4px; color:var(--mut); }
+  aside table { width:100%; border-collapse:collapse; font-size:13px; }
+  aside td { padding:2px 0; border-bottom:1px solid #F1EFE8; }
+  aside td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .hint { color:var(--mut); font-size:13px; }
+  button, select { font:inherit; padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  #tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12px; padding:4px 8px; border-radius:4px; display:none; }
+  .neg { color:#A32D2D; } .pos { color:#0F6E56; }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;bottom:8px;left:8px;z-index:10;font-size:12px;color:var(--mut)">← all experiments</a>
+<main>
+  <header>
+    <h1>Who owes whom: external debt of low- and middle-income countries</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+  <svg id="map" role="img" aria-label="World map with debt arcs from creditors to debtor countries"></svg>
+  <div id="event"></div>
+  <div class="controls">
+    <button id="play" aria-label="Play years">Play</button>
+    <span id="year"></span>
+    <input id="slider" type="range" min="1970" max="2024" value="2024" aria-label="Year">
+    <select id="metric" aria-label="Country colour">
+      <option value="pct_gni">Colour: debt as % of national income</option>
+      <option value="interest">Colour: interest paid that year</option>
+      <option value="net_transfers">Colour: net transfers (new loans minus repayments)</option>
+    </select>
+    <div class="legend" id="legend"></div>
+  </div>
+</main>
+<aside id="side"></aside>
+<div id="tip"></div>
+<script>
+const KINDS = { bilateral:['Rich and other governments','--bil'], china:['China','--chn'], multilateral:['World Bank, IMF and other multilaterals','--mul'], bonds:['Bondholders (private, NY/London)','--bnd'], banks:['Commercial banks','--bnk'], reserves:['Reserves parked abroad (flows back, dashed)','--res'] };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const EVENTS = [
+  [1973,'Oil shock. Oil exporters park the money in Western banks, which lend it on to developing countries at floating rates.'],
+  [1979,'Volcker shock. The US Fed lifts rates towards 20%; floating-rate debt payments explode.'],
+  [1982,'Mexico defaults. Latin American debt crisis and the "lost decade"; IMF loans come with austerity conditions.'],
+  [1989,'Brady Plan. Bank loans swapped for tradable bonds; the start of the bondholder era.'],
+  [1996,'HIPC initiative. First organised debt relief for the poorest countries.'],
+  [2005,'Multilateral Debt Relief Initiative. World Bank, IMF and AfDB debt cancelled for ~35 poor countries.'],
+  [2009,'After the financial crisis, near-zero rates push investors to buy high-yield bonds from poor countries.'],
+  [2013,"China's Belt and Road begins; China becomes the largest bilateral lender to many poor countries."],
+  [2020,'Covid. Zambia defaults; G20 suspends some debt payments, but private bondholders do not join.'],
+  [2022,'Rate hikes and a strong dollar. Sri Lanka and Ghana default; interest bills hit records.'],
+];
+const fmt = m => { if (m == null) return 'n/a'; const a = Math.abs(m), sg = m < 0 ? '-' : ''; return sg + (a >= 1e6 ? `$${(a/1e6).toFixed(2)}tn` : a >= 1e3 ? `$${(a/1e3).toFixed(a >= 1e5 ? 0 : 1)}bn` : `$${Math.round(a)}M`); };
+const tip = d3.select('#tip');
+const showTip = (e, html) => tip.style('display','block').style('left', e.clientX + 12 + 'px').style('top', e.clientY + 12 + 'px').html(html);
+
+Promise.all([d3.json('data.json'), d3.json('world.geojson'), d3.json('reserves.json')]).then(([D, geo, R]) => {
+  const Y = D.years, C = D.countries, CR = D.creditors;
+  // Reserves (excl. gold): where they sit is not reported per country; IMF COFER says ~58% is in US dollars, mostly Treasuries.
+  CR.RES = { name:'Reserves held abroad (mostly US Treasuries and other rich-country government bonds)', kind:'reserves', ll:[-79.5, 37] };
+  const RF = {}, resTotal = {};
+  Y.forEach((y, i) => { RF[y] = []; resTotal[y] = 0; Object.entries(R.reserves).forEach(([iso, s]) => {
+    if (!C[iso]?.ll || !(s[i] >= 20)) return;
+    RF[y].push([iso, 'RES', Math.round(s[i])]); resTotal[y] += s[i];
+  }); });
+  const rate = (k, iso, y = year) => { const v = R[k][iso]?.[Y.indexOf(y)]; return v ? v : null; }; // 0 = no new loans that year
+  const us10 = (y = year) => R.us10y[Y.indexOf(y)];
+  geo.features = geo.features.filter(f => f.id !== 'ATA');
+  // IDS has no creditor breakdown for bank loans, so draw them from one London hub, like bonds from New York.
+  CR.BNK = { name:'Commercial banks (London/NY/Tokyo)', kind:'banks', ll:[-0.1, 51.5] };
+  Y.forEach((y, i) => Object.entries(C).forEach(([iso, c]) => { const b = c.s.banks?.[i]; if (c.ll && b >= 20) (D.flows[y] ||= []).push([iso, 'BNK', Math.round(b)]); }));
+  const svg = d3.select('#map'), g = svg.append('g');
+  const proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj);
+  const lmy = Object.keys(C).find(k => C[k].name === 'Low & middle income');
+  let year = 2024, sel = null, hidden = new Set(), timer = null;
+
+  const shapes = g.append('g').selectAll('path').data(geo.features).join('path').attr('class','country')
+    .on('click', (e, f) => { sel = C[f.id] ? { type:'debtor', id:f.id } : null; draw(); })
+    .on('mousemove', (e, f) => { const c = C[f.id]; showTip(e, c ? `${c.name}: ${fmt(val(f.id,'total'))} owed` : f.properties.name); })
+    .on('mouseleave', () => tip.style('display','none'));
+  const arcs = g.append('g'), hubs = g.append('g');
+
+  const val = (iso, k, y = year) => C[iso]?.s[k]?.[Y.indexOf(y)] ?? null;
+
+  function fit() {
+    const r = svg.node().getBoundingClientRect();
+    proj.fitExtent([[8, 8], [r.width - 8, r.height - 8]], geo);
+    shapes.attr('d', path); draw();
+  }
+
+  function color(iso) {
+    const m = d3.select('#metric').property('value'), v = val(iso, m);
+    if (v == null) return '#E8E6DF';
+    if (m === 'pct_gni') return d3.scaleSequential([0, 150], d3.interpolateRgb('#E6F1FB', '#0C447C')).clamp(true)(v);
+    if (m === 'interest') return d3.scaleSequentialLog([10, 20000], d3.interpolateRgb('#FAEEDA', '#633806')).clamp(true)(Math.max(10, v));
+    return d3.scaleDiverging([-5000, 0, 5000], t => d3.interpolateRgb('#A32D2D', '#0F6E56')(t)).clamp(true)(v);
+  }
+
+  function legend() {
+    const m = d3.select('#metric').property('value');
+    const scale = { pct_gni:'light 0% → dark 150%+', interest:'light $10M → dark $20bn+', net_transfers:'red = paying out more than receiving, green = receiving' }[m];
+    d3.select('#legend').html(Object.entries(KINDS).map(([k, [n, c]]) =>
+      `<label><input type="checkbox" data-k="${k}" ${hidden.has(k) ? '' : 'checked'}><span class="sw" style="background:var(${c})"></span>${n}</label>`).join('') + `<span>Countries: ${scale}</span>`);
+    d3.selectAll('#legend input').on('change', function () { this.checked ? hidden.delete(this.dataset.k) : hidden.add(this.dataset.k); draw(); });
+  }
+
+  function draw() {
+    d3.select('#year').text(year);
+    shapes.attr('fill', f => color(f.id)).classed('sel', f => sel?.type === 'debtor' && sel.id === f.id);
+    let fl = (D.flows[year] || []).filter(([d, c]) => C[d]?.ll && !hidden.has(CR[c].kind));
+    if (sel?.type === 'debtor') fl = fl.filter(f => f[0] === sel.id);
+    if (sel?.type === 'creditor') fl = fl.filter(f => f[1] === sel.id);
+    fl = fl.sort((a, b) => b[2] - a[2]).slice(0, sel ? 400 : 350); // shortcut: top arcs only, the map turns to noise beyond ~350
+    let rf = hidden.has('reserves') || sel?.type === 'creditor' && sel.id !== 'RES' ? [] : RF[year];
+    if (sel?.type === 'debtor') rf = rf.filter(f => f[0] === sel.id);
+    if (sel?.id === 'RES') fl = [];
+    rf = [...rf].sort((a, b) => b[2] - a[2]).slice(0, sel ? 200 : 40);
+    const w = d3.scaleSqrt([0, 30000], [0.4, 9]).clamp(true);
+    arcs.selectAll('path').data(fl.concat(rf), f => f[0] + f[1]).join('path').attr('class', f => f[1] === 'RES' ? 'arc res' : 'arc')
+      .attr('d', ([d, c]) => {
+        const [x1, y1] = proj(CR[c].ll), [x2, y2] = proj(C[d].ll), dx = x2 - x1, dy = y2 - y1;
+        const dist = Math.hypot(dx, dy), mx = (x1 + x2) / 2 + dy * 0.25, my = (y1 + y2) / 2 - dx * 0.25 - dist * 0.05;
+        return `M${x1},${y1}Q${mx},${my} ${x2},${y2}`;
+      })
+      .attr('stroke', ([, c]) => css(KINDS[CR[c].kind][1])).attr('stroke-width', f => w(f[2]))
+      .on('mousemove', (e, [d, c, v]) => showTip(e, c === 'RES' ? `${C[d].name} holds <b>${fmt(v)}</b> in reserves abroad in ${year}` : `${C[d].name} owes ${CR[c].name}<br><b>${fmt(v)}</b> in ${year}`))
+      .on('mouseleave', () => tip.style('display','none'))
+      .on('click', (e, [d]) => { sel = { type:'debtor', id:d }; draw(); });
+    const tot = d3.rollup(fl.concat(rf), v => d3.sum(v, f => f[2]), f => f[1]);
+    hubs.selectAll('circle').data([...tot], ([c]) => c).join('circle').attr('class','hub')
+      .attr('cx', ([c]) => proj(CR[c].ll)[0]).attr('cy', ([c]) => proj(CR[c].ll)[1])
+      .attr('r', ([, v]) => d3.scaleSqrt([0, 300000], [2, 16]).clamp(true)(v))
+      .attr('fill', ([c]) => css(KINDS[CR[c].kind][1]))
+      .on('mousemove', (e, [c, v]) => showTip(e, c === 'RES' ? `${CR[c].name}<br>holds ${fmt(v)} for the countries shown` : `${CR[c].name}<br>owed ${fmt(v)} by the countries shown`))
+      .on('mouseleave', () => tip.style('display','none'))
+      .on('click', (e, [c]) => { e.stopPropagation(); sel = { type:'creditor', id:c }; draw(); });
+
+    const t = val(lmy, 'total'), s = val(lmy, 'service'), i = val(lmy, 'interest'), n = val(lmy, 'net_transfers');
+    d3.select('#stats').html(`${year}: developing countries owe <b>${fmt(t)}</b> abroad, paid <b>${fmt(s)}</b> in debt service (<b>${fmt(i)}</b> of it interest). Net transfer: <b class="${n < 0 ? 'neg' : 'pos'}">${fmt(n)}</b>.<br>Meanwhile they hold <b>${fmt(resTotal[year])}</b> in reserves (${fmt(resTotal[year] - (RF[year].find(f => f[0] === 'CHN')?.[2] || 0))} without China), much of it in US Treasuries paying <b>${us10() ?? 'n/a'}%</b>; their new loans cost <b>${rate('rate_new', lmy) ?? 'n/a'}%</b> on average, <b>${rate('rate_private', lmy) ?? 'n/a'}%</b> from private lenders.`);
+    const ev = [...EVENTS].reverse().find(([y]) => y <= year && year - y <= 6);
+    d3.select('#event').text(ev ? `${ev[0]}: ${ev[1]}` : '');
+    side(fl, rf);
+  }
+
+  function side(fl, rf) {
+    const el = d3.select('#side').html('');
+    if (!sel) {
+      el.html(`<h2>How to read this</h2><p class="hint">Each line runs from a lender to a country that owes it money; thicker means more debt. Bond debt is drawn from New York and bank loans from London, since the data does not say which investors or banks hold them. Drag the year slider or press Play to see where the debt came from.</p><p class="hint">Click a country to see who it owes and how its debt grew. Click a lender's dot to see who owes it.</p><p class="hint">Source: World Bank International Debt Statistics (stocks of long-term external debt, current US$). Only low- and middle-income countries report, so rich countries show grey.</p>`);
+      return;
+    }
+    if (sel.type === 'creditor') {
+      const res = sel.id === 'RES', list = res ? rf : fl;
+      el.append('h2').text(CR[sel.id].name);
+      el.append('p').attr('class','hint').text(res
+        ? `Developing countries hold ${fmt(resTotal[year])} in reserves (excluding gold) in ${year}. Where each country keeps them is not published; worldwide about 58% of reserves are in US dollars, mostly Treasuries, which paid ${us10() ?? 'n/a'}% that year. China alone is most of the total.`
+        : `Owed ${fmt(d3.sum(fl, f => f[2]))} in ${year} by the countries below.`);
+      el.append('table').selectAll('tr').data(list.slice(0, 30)).join('tr').html(([d, , v]) => `<td>${C[d].name}</td><td>${fmt(v)}</td>`);
+      el.append('p').append('button').text('Clear selection').on('click', () => { sel = null; draw(); });
+      return;
+    }
+    const c = C[sel.id];
+    el.append('h2').text(c.name);
+    const n = val(sel.id, 'net_transfers');
+    el.append('p').attr('class','hint').html(`${year}: owes <b>${fmt(val(sel.id,'total'))}</b> (${val(sel.id,'pct_gni') ?? 'n/a'}% of national income). Paid <b>${fmt(val(sel.id,'service'))}</b> in debt service, <b>${fmt(val(sel.id,'interest'))}</b> of it interest. Net transfer <b class="${n < 0 ? 'neg' : 'pos'}">${fmt(n)}</b>.`);
+    const rs = rate('rate_new', sel.id), rp = rate('rate_private', sel.id), u = us10();
+    el.append('p').attr('class','hint').html(`Reserves held abroad: <b>${fmt(rf[0]?.[2] ?? null)}</b>, earning roughly the US 10-year rate of <b>${u ?? 'n/a'}%</b>. New loans that year cost <b>${rs ?? 'n/a'}%</b> on average${rp ? `, <b>${rp}%</b> from private lenders` : ''}.`);
+    el.append('h3').text('Debt by type of lender, 1970–2024');
+    stack(el, sel.id);
+    el.append('h3').text(`Biggest lenders in ${year}`);
+    el.append('table').selectAll('tr').data(fl.slice(0, 15)).join('tr').html(([, cr, v]) => `<td><span class="sw" style="background:var(${KINDS[CR[cr].kind][1]})"></span> ${CR[cr].name}</td><td>${fmt(v)}</td>`);
+    el.append('p').append('button').text('Clear selection').on('click', () => { sel = null; draw(); });
+  }
+
+  function stack(el, iso) {
+    const keys = ['multilateral','imf','bilateral','bonds','banks','private_nonguar','other'];
+    const cols = { multilateral:css('--mul'), imf:'#5DCAA5', bilateral:css('--bil'), bonds:css('--bnd'), banks:css('--bnk'), private_nonguar:'#B4B2A9', other:'#D3D1C7' };
+    const names = { multilateral:'Multilaterals', imf:'IMF', bilateral:'Governments (incl. China)', bonds:'Bonds', banks:'Commercial banks', private_nonguar:'Private, not state-guaranteed', other:'Short-term and other' };
+    const rows = Y.map(y => { const r = { y }; let s = 0; keys.slice(0, -1).forEach(k => s += (r[k] = val(iso, k, y) || 0)); r.other = Math.max(0, (val(iso,'total',y) || 0) - s); return r; });
+    const W = 308, H = 150, x = d3.scaleLinear([1970, 2024], [36, W - 6]), ser = d3.stack().keys(keys)(rows);
+    const yS = d3.scaleLinear([0, d3.max(ser.at(-1), d => d[1]) || 1], [H - 18, 4]).nice();
+    const s = el.append('svg').attr('width', W).attr('height', H);
+    s.selectAll('path').data(ser).join('path').attr('fill', d => cols[d.key])
+      .attr('d', d3.area().x(d => x(d.data.y)).y0(d => yS(d[0])).y1(d => yS(d[1])));
+    s.append('line').attr('x1', x(year)).attr('x2', x(year)).attr('y1', 0).attr('y2', H - 18).attr('stroke', css('--ink'));
+    s.append('g').attr('transform', `translate(0,${H - 18})`).call(d3.axisBottom(x).ticks(5, 'd').tickSizeOuter(0));
+    s.append('g').attr('transform', 'translate(36,0)').call(d3.axisLeft(yS).ticks(4).tickFormat(v => v >= 1e3 ? v / 1e3 + 'bn' : v ? v + 'M' : '0'));
+    el.append('div').attr('class','legend').html(keys.map(k => `<span><span class="sw" style="background:${cols[k]}"></span> ${names[k]}</span>`).join(''));
+  }
+
+  d3.select('#slider').on('input', function () { year = +this.value; draw(); });
+  d3.select('#metric').on('change', () => { legend(); draw(); });
+  d3.select('#play').on('click', function () {
+    if (timer) { clearInterval(timer); timer = null; this.textContent = 'Play'; return; }
+    if (year >= 2024) year = 1970;
+    this.textContent = 'Pause';
+    timer = setInterval(() => { year++; d3.select('#slider').property('value', year); draw(); if (year >= 2024) d3.select('#play').dispatch('click'); }, 450);
+  });
+  svg.on('click', e => { if (e.target === svg.node()) { sel = null; draw(); } });
+  svg.call(d3.zoom().scaleExtent([1, 8]).on('zoom', e => g.attr('transform', e.transform)));
+  window.addEventListener('resize', fit);
+  legend(); fit();
+});
+</script>
+</body>
+</html>

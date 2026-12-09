@@ -3,4 +3,5 @@
 // Fields: slug (= folder name), title, blurb (one line), date (YYYY-MM-DD),
 // tags (optional list), thumb (optional file name inside the folder, e.g. "thumb.webp").
 window.EXPERIMENTS = [
+  { slug: "world-debt-map", title: "Who owes whom", blurb: "Who developing countries owe money to, 1970–2024, on a world map.", date: "2026-12-02", tags: ["map", "data"] },
 ];
