@@ -111,7 +111,7 @@ function segregationModel() {
       agents++;
       const { same, other } = counts(state, i), total = same + other;
       if (total) { simSum += same / total; simCount++; }
-      if (!(total === 0 || same >= state.p.threshold * total - 1e-9)) unsatisfied++;
+      if (!isSatisfied(state, i)) unsatisfied++;
       // Count each neighbour pair once: right, and the three cells below.
       const x = i % size, y = (i - x) / size;
       for (const [dx, dy] of [[1, 0], [-1, 1], [0, 1], [1, 1]]) {

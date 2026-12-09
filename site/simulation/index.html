@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation · Experiments</title>
+<meta name="description" content="A laboratory of browser simulations: run a model, question its assumptions, rewrite it, and test it with real experiments.">
+<style>
+  body { margin: 0; font: 17px/1.6 Georgia, serif; background: #faf8f3; color: #222; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 80px; }
+  .back { font: 13px system-ui, sans-serif; color: #6f6a60; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 18px 0 10px; }
+  .lede { font-size: 19px; color: #4c473f; }
+  ol { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 12px; }
+  li { border: 1px solid #e3dccb; border-radius: 8px; padding: 14px 18px; background: #fff; display: grid; grid-template-columns: 44px 1fr; gap: 6px 12px; }
+  li .n { font: 600 22px system-ui, sans-serif; color: #a0522d; }
+  li h2 { font-size: 20px; margin: 0; }
+  li p { margin: 2px 0 0; font: 14px/1.5 system-ui, sans-serif; color: #4c473f; grid-column: 2; }
+  li.planned { background: transparent; opacity: .6; }
+  li.planned h2::after { content: "planned"; font: 11px ui-monospace, monospace; margin-left: 8px; padding: 1px 6px; border-radius: 8px; background: #efe9dc; vertical-align: 3px; }
+  a { color: #a0522d; }
+  .how { font: 14px/1.6 system-ui, sans-serif; color: #4c473f; border-top: 1px solid #e3dccb; padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← all experiments</a>
+  <h1>Simulation</h1>
+  <p class="lede">A laboratory for questions about complex systems. Each module starts from one question and gives you a working model at once. You can run it, inspect single agents, change its assumptions or its source code, and test the result with repeated, seeded experiments.</p>
+  <ol>
+    <li><span class="n">01</span><h2><a href="01-segregation/index.html">The emergence of segregation</a></h2><p>Can tolerant people produce a segregated city without meaning to? Schelling's model, its hidden choices, and a first parameter sweep.</p></li>
+    <li class="planned"><span class="n">02</span><h2>The emergence of inequality</h2><p>Can large inequality emerge among agents who start equal?</p></li>
+    <li class="planned"><span class="n">03</span><h2>The evolution of cooperation</h2><p>Why does cooperation survive when defecting pays?</p></li>
+    <li class="planned"><span class="n">04</span><h2>Collapse and tipping points</h2><p>Why can slow change cause sudden collapse?</p></li>
+    <li class="planned"><span class="n">05</span><h2>The size of nomadic groups</h2><p>Which group size survives best, and under which conditions?</p></li>
+  </ol>
+  <p class="how">A model result is not evidence about the real world until someone shows that the model applies. Each module lists its assumptions and limits, and keeps every result tied to its seed, its parameters and the exact model source.</p>
+</main>
+</body>
+</html>

@@ -36,12 +36,14 @@ function simWorkerMain(self, factory, lib, lineOffset) {
     return { t: state.t, status: state.status, metrics: model.measure(state), history, grid, initialGrid: state.initialGrid ? state.initialGrid.slice() : null, gridHash: lib.hashArray(state.grid) };
   };
 
-  function runOne(params, seed) {
+  function runOne(params, seed, returnGrid) {
     const started = Date.now();
     const r = lib.seedStreams(seed);
     const s = model.init(params, r);
     while (s.status === "running") model.step(s, r);
-    return { seed, status: s.status, steps: s.t, ...model.measure(s), gridHash: lib.hashArray(s.grid), ms: Date.now() - started };
+    const row = { seed, ...model.measure(s), status: s.status, steps: s.t, gridHash: lib.hashArray(s.grid), ms: Date.now() - started };
+    if (returnGrid) row.grid = Array.from(s.grid);
+    return row;
   }
 
   self.onmessage = (ev) => {
@@ -69,8 +71,12 @@ function simWorkerMain(self, factory, lib, lineOffset) {
         send({ id, ok: true, info: typeof model.explain === "function" ? model.explain(state, ev.data.cell) : null });
       } else if (type === "distribution") {
         send({ id, ok: true, bins: typeof model.distribution === "function" ? model.distribution(state) : null });
+      } else if (type === "satisfaction") {
+        const mask = new Uint8Array(state.grid.length);
+        if (typeof model.explain === "function") for (let i = 0; i < mask.length; i++) if (state.grid[i]) mask[i] = model.explain(state, i).satisfied ? 1 : 2;
+        send({ id, ok: true, mask }, [mask.buffer]);
       } else if (type === "run") {
-        send({ id, ok: true, row: runOne(ev.data.params, ev.data.seed) });
+        send({ id, ok: true, row: runOne(ev.data.params, ev.data.seed, ev.data.returnGrid) });
       } else {
         send({ id, ok: false, error: { kind: "protocol", message: `Unknown message type "${type}"` } });
       }
@@ -182,7 +188,7 @@ const SimLab = (() => {
         }
         const job = jobs[i];
         try {
-          const { row } = await worker.call("run", { params: job.params, seed: job.seed }, runTimeoutMs);
+          const { row } = await worker.call("run", { params: job.params, seed: job.seed, returnGrid: !!job.returnGrid }, runTimeoutMs);
           rows.push({ ...job.tags, ...row });
         } catch (err) {
           if (cancelled) break;

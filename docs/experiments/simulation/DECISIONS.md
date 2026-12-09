@@ -11,3 +11,6 @@ Newest first. Format: date — decision — why. Type: `science`, `software`, `u
 - 2026-12-09 — `ux` — Module 01 uses the "explorable essay" layout (prototype v2), with the lab tools in a "Lab" section below the essay. — Felipe chose v2. The acceptance criteria still need the editor, batch runs, variants and notebook.
 - 2026-12-09 — `ux` — A section does not reset the simulation when it scrolls into view. Each section has a "Load this setup" button. — Auto-reset deletes the user's own changes and blocks open exploration.
 - 2026-12-09 — `science` — A threshold change during a run is written to the run record. The record shows "changed mid-run". — A run with a mid-run change cannot be reproduced from (seed, parameters) alone.
+- 2026-12-09 — `software` — Links inside the theme point to `index.html` explicitly. — From `file://`, a link to a folder (`./x/`) shows a directory listing. The catalog's own `./slug/` links have this problem too; that is outside this module.
+- 2026-12-09 — `science` — Example variants are exact text patches over the baseline (`variants.js`). — A diff against the baseline then shows only the changed mechanism. Tests fail if the baseline text drifts.
+- 2026-12-09 — `science` — Every exported experiment embeds the full model source and its hash. — A result stays reproducible after its variant is edited or deleted.
