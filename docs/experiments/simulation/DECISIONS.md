@@ -1,0 +1,17 @@
+# Simulation theme — decisions
+
+Newest first. Format: date — decision — why. Type: `science`, `software`, `ux`.
+
+- 2026-12-09 — `ux` — Each setup button has its own locked result block. A sweep summary opens only after a finished batch with the same model, fixed parameters and swept values. — A shared block revealed results for setups the reader had not run, which breaks "predict before you observe".
+- 2026-12-09 — `software` — Links inside the theme point to `index.html` explicitly. — From `file://`, a link to a folder (`./x/`) shows a directory listing. The catalog's own `./slug/` links have this problem too; that is outside this module.
+- 2026-12-09 — `science` — Example variants are exact text patches over the baseline (`variants.js`). — A diff against the baseline then shows only the changed mechanism. Tests fail if the baseline text drifts.
+- 2026-12-09 — `science` — Every exported experiment embeds the full model source and its hash. — A result stays reproducible after its variant is edited or deleted.
+- 2026-12-09 — `software` — The sandbox is a blob Web Worker plus a main-thread watchdog. The watchdog terminates the worker on a timeout. — Edited code never runs on the page. The worker can still reach `fetch` and IndexedDB. The runtime hides `fetch`, `importScripts`, `XMLHttpRequest`, `WebSocket` and `indexedDB` before it loads the model source. The page has no "load a variant from a URL" feature, so it only runs code that the user typed. This is proportionate for a personal static site.
+- 2026-12-09 — `software` — The model version is a cyrb53 hash of the exact source text, shown as 8 hex characters. — It works on `file://`, where `crypto.subtle` may be missing. A collision is very unlikely for a personal set of variants.
+- 2026-12-09 — `software` — CodeMirror 6 is bundled once as one IIFE file with esbuild. The recipe is `tools/vendor/codemirror/` and the output is committed with its MIT licence. — CodeMirror 6 ships only as ES modules. A committed bundle keeps the rule "no build step in CI".
+- 2026-12-09 — `software` — Use classic scripts that set globals. Build the worker from a Blob. Keep the model as one function in `model.js` and read the baseline source with `Function.prototype.toString`. — Checked with Playwright: on `file://`, Chrome blocks `<script type="module">` and `new Worker("file.js")`. Blob workers and localStorage work. The site must open from disk.
+- 2026-12-09 — `software` — The theme is one catalog entry, `site/simulation/`, with a hub page and one folder per module. Shared lab code lives in `site/simulation/lab/`. — Felipe's choice. Code is shared inside the theme only, so the "self-contained experiment" rule still applies at catalog level.
+- 2026-12-09 — `software` — Plain JavaScript with JSDoc types. Tests use `node --test`. — Felipe's choice. No build step. The editor runs the same source that the page runs.
+- 2026-12-09 — `ux` — Module 01 uses the "explorable essay" layout (prototype v2), with the lab tools in a "Lab" section below the essay. — Felipe chose v2. The acceptance criteria still need the editor, batch runs, variants and notebook.
+- 2026-12-09 — `ux` — A section does not reset the simulation when it scrolls into view. Each section has a "Load this setup" button. — Auto-reset deletes the user's own changes and blocks open exploration.
+- 2026-12-09 — `science` — A threshold change during a run is written to the run record. The record shows "changed mid-run". — A run with a mid-run change cannot be reproduced from (seed, parameters) alone.

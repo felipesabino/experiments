@@ -2,3 +2,4 @@
 node_modules/
 .claude/settings.local.json
 prototypes/
+tools/vendor/codemirror/node_modules/
