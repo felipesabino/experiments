@@ -12,6 +12,7 @@ These scripts drive the real page in headless Chromium with Playwright.
 | `lab.cjs` | Edit and run source, syntax error line, endless-loop timeout, restore keeps variants, 8×20 batch, export, import re-run gives identical grids, cancel, notebook, mobile overflow. |
 | `links.cjs` | Catalog ↔ hub ↔ module links over http and from disk. Args: `http://localhost:8000/ file://$PWD/site/`. |
 | `unlock.cjs` | "What happened?" blocks stay locked after a manual change and open only at the end of the matching run (H2 only with the 1971 variant). |
-| `results.cjs` | Runs the handoff experiments in the page and exports their JSON into `docs/…/results/`. |
+| `batch-unlock.cjs` | Sweep summaries (A, C, both History batches) open only after the matching batches, and the default batch finishes with 0 failed runs. |
+| `results.cjs` | Runs the handoff experiments in the page and exports their JSON into the folder given as the second argument (`docs/…/results/`). |
 
 Each script prints JSON with its observations and an `errors` list (console and page errors).

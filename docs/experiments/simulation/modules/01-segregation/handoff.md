@@ -123,6 +123,7 @@ All numbers below are model output from 7 result files: 20 seeds each, run in th
 - Live θ changes during a run are logged, but a run with them cannot be reproduced from (seed, params) alone. The run log says so.
 - The batch runner sweeps one parameter. Two-parameter (factorial) sweeps are not built.
 - CodeMirror was tested in Chromium only.
+- The inspector says an unsatisfied household "next step it moves". It checks again at its turn first. The text is in `model.js`, and an edit changes the baseline hash that every result file records, so it stays for now.
 - The essay "observed" numbers are fixed text. They come from the result files above, and they become stale if the baseline changes.
 
 ## 11. Possible improvements
