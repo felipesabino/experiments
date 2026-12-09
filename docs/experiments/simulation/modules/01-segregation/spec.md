@@ -38,7 +38,7 @@ Prototype v2, "explorable essay" (`prototypes/simulation/v2.html`). Felipe appro
 | Environment | N×N grid, N = 50 by default | simplifying |
 | Edges | No wrap. Edge cells have 5 neighbours, corners have 3 (as in Schelling 1971). NetLogo wraps. | arbitrary (documented) |
 | Agents | Two groups, A (blue) and B (orange). One agent per cell at most. | simplifying |
-| Initialisation | Each cell is empty with probability v. Otherwise it is A with probability a, else B. Uses the init stream of the seed. | experimental |
+| Initialisation | Exact counts: round(N²·v) empty cells, round(occupied·a) A agents, the rest B. A uniform random shuffle (init stream) places them. | experimental |
 | Neighbourhood | Moore, 8 cells. Empty cells do not count. | theoretically motivated (Schelling) |
 | Similarity ratio | same / (same + different) among occupied neighbours | definition |
 | No occupied neighbours | The agent is satisfied. | arbitrary (documented) |
