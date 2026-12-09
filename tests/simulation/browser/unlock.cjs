@@ -16,4 +16,11 @@ r.H_open = !(await locked("H")); r.H2_lockedAfterBaseline = await locked("H2");
 await p.click('#tabs button[data-pane="source"]'); await p.selectOption("#variantSel", "example-schelling-1971"); await p.click("#runSource"); await p.waitForTimeout(800);
 await p.click('#s-history button[data-setup]'); await p.waitForTimeout(300); await runToEnd();
 r.H2_openAfterVariant = !(await locked("H2"));
+// variant still loaded: running the A 25% setup must not open A (it describes the baseline)
+await p.click('#s-a button[data-setup*="0.25"]'); await p.waitForTimeout(300); await runToEnd();
+r.A_lockedWithVariant = await locked("A");
+// multiples with non-B params must not open B
+await p.click('#tabs button[data-pane="source"]'); await p.click("#restore"); await p.waitForTimeout(800);
+await p.click("#multiplesBtn"); await p.waitForTimeout(3000);
+r.B_lockedWithOtherParams = await locked("B");
 console.log(JSON.stringify({ ...r, errors })); await b.close(); })();

@@ -83,8 +83,9 @@ async function doStep(n) {
   stage.history.push(...r.history);
   await refreshExtras();
   if (r.status !== "running" && setupStillLoaded()) {
-    unlock(stage.setup.inv); // only after the run ends, and only if nothing was changed by hand
-    if (stage.setup.inv === "H" && stage.name.startsWith("Example: Schelling 1971")) unlock("H2");
+    // Only after the run ends, with the setup unchanged, and with the model the explanation describes.
+    if (stage.hash === BASE_HASH) unlock(stage.setup.inv);
+    if (stage.setup.inv === "H" && stage.hash === S1971_HASH) unlock("H2");
   }
   if (r.status !== "running") stopPlay();
   render();
@@ -263,9 +264,11 @@ $("grid").onclick = async (ev) => {
 /** True if the current run still uses the loaded setup: same parameters, same seed, no mid-run change. */
 function setupStillLoaded() {
   const su = stage.setup;
-  if (!su || stage.changes.length) return false;
+  if (!su || stage.changes.length || stage.params.maxSteps < 1000) return false;
   return Object.entries(su.values).every(([k, v]) => (k === "seed" ? stage.seed === v : stage.params[k] === v));
 }
+const BASE_HASH = hashOf(BASE_SOURCE);
+const S1971_HASH = hashOf(EXAMPLES.find((v) => v.id === "example-schelling-1971").source);
 function unlock(inv) {
   for (const d of document.querySelectorAll(`details.found[data-inv="${inv}"]`)) {
     if (d.hasAttribute("data-locked")) { d.removeAttribute("data-locked"); d.querySelector("summary").textContent = "What happened?"; }
@@ -317,7 +320,10 @@ $("multiplesBtn").onclick = async () => {
     box.appendChild(f);
   }
   if (failed.length) box.insertAdjacentHTML("beforeend", `<p class="err">${failed.length} run(s) failed: ${esc(failed[0].error.message)}</p>`);
-  unlock("B");
+  // The B explanation describes the B setup on the baseline only.
+  const bSetup = JSON.parse(document.querySelector("#s-b button[data-setup]").dataset.setup);
+  const sameSetup = Object.entries(bSetup).every(([k, v]) => k === "seed" || params[k] === v) && params.maxSteps >= 1000;
+  if (sameSetup && stage.source === BASE_SOURCE && !failed.length) unlock("B");
 };
 
 // ---------- tabs ----------
